@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obradoiro de podcast · Sesión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121315;--panel:#1b1d20;--panel2:#23262a;--line:#33373d;--txt:#ececea;--mut:#9aa0a6;--red:#ff3b3b;--green:#33d17a;--amber:#ffb020;--accent:#ff3b3b;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:#ff8c8c}
+.wrap{max-width:900px;margin:0 auto;padding:14px 16px 60px}
+header{position:relative}
+.kick{font:700 12px var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+h1{margin:2px 0 2px;font-size:clamp(22px,6vw,32px);letter-spacing:-.02em;padding-right:56px}
+.meta{color:var(--mut);font-size:15px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
+.meta input{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:2px 6px;font:700 15px var(--mono);width:70px}
+.lang{position:absolute;top:0;right:0;z-index:20}
+.lang button.cur{background:none;border:1px solid var(--line);border-radius:10px;padding:4px;cursor:pointer;display:flex}
+.lang .menu{position:absolute;right:0;top:42px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;display:none}
+.lang.open .menu{display:flex}
+.lang .menu button{background:none;border:0;padding:4px;cursor:pointer;display:flex}
+.flag{width:34px;height:23px;border-radius:4px;display:block;box-shadow:0 0 0 1px #0006}
+body.gl .es,body.es .gl{display:none!important}
+nav.tabs{position:sticky;top:0;z-index:10;background:rgba(18,19,21,.95);backdrop-filter:blur(8px);margin:10px -16px 0;padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:99px;padding:7px 13px;font:700 13px Inter;cursor:pointer}
+nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.view{display:none}.view.on{display:block}
+h2{font-size:20px;margin:22px 0 8px}
+h3{font-size:16px;margin:18px 0 6px}
+.lead{color:var(--mut);margin:0 0 8px}
+.btn{border-radius:10px;padding:10px 16px;font:700 15px Inter;cursor:pointer;background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:6px 11px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.now{margin:10px 0 6px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.now b{color:var(--accent)}
+.note{border-left:4px solid var(--amber);background:#2a2416;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+/* timeline */
+.tl{position:relative;height:62px;border-radius:12px;overflow:hidden;background:var(--panel2);margin-top:6px}
+.tl .sg{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;font:700 12px Inter;border-right:2px solid var(--bg);cursor:pointer;text-align:center;line-height:1.15;overflow:hidden;padding:0 2px}
+.tl .sg .ic{font-size:19px}
+.tl .sg span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl .sg.sel{box-shadow:inset 0 0 0 3px #fff}
+.tl .sg.past{opacity:.35}
+.tl .cr{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 8px #fff;pointer-events:none}
+.tl.thin{height:40px}
+.tls{position:relative;height:18px;font:600 11px var(--mono);color:var(--mut);margin-top:3px}
+.tls span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tls span:first-child{transform:none}.tls span:last-child{transform:translateX(-100%)}
+/* blocks */
+.blk{background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:14px;margin:10px 0;overflow:hidden}
+.blk .hd{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+.blk .ic{font-size:26px}
+.blk .t{font-weight:800;font-size:17px;line-height:1.2}
+.blk .h{font:600 13px var(--mono);color:var(--mut)}
+.blk .du{display:flex;align-items:center;gap:4px;font:700 14px var(--mono)}
+.blk .du button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer;font-weight:800}
+.blk .bd{display:none;padding:0 16px 14px;border-top:1px solid var(--line)}
+.blk.open .bd{display:block}
+.blk .bd h4{margin:14px 0 4px;font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.blk .bd ol,.blk .bd ul{margin:4px 0;padding-left:20px}
+.blk .bd li{margin:6px 0}
+.blk .bd li .m{font:700 12px var(--mono);color:var(--amber);white-space:nowrap}
+.say{background:#16202e;border-left:4px solid #3d8bff;border-radius:8px;padding:8px 12px;font-style:italic}
+.tip{background:#2a2416;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line)}
+.tot{font:700 14px var(--mono);padding:7px 12px;border-radius:10px;background:var(--panel2);display:inline-block}
+.txt{background:#0c0d0e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px}
+.txt b{display:block;font:700 11px var(--mono);letter-spacing:.1em;color:var(--mut);margin-bottom:2px}
+/* objectives */
+.objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.obj{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;color:var(--txt);text-align:left;font:inherit}
+.obj .ic{font-size:24px}.obj b{display:block}
+.obj span{display:none;font-size:14px;color:var(--mut);margin-top:4px}
+.obj.open{border-color:var(--accent)}.obj.open span{display:block}
+.chk label{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.chk label:has(input:checked) span{color:var(--mut);text-decoration:line-through}
+/* colours legend */
+.leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.leg div{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+.leg i{width:18px;height:18px;border-radius:5px;flex:none}
+.leg b{display:block;font-size:14px;line-height:1.1}.leg small{color:var(--mut);font-size:12px}
+/* phases */
+.ph{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ph .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 14px Inter}
+.ph .m{font:700 13px var(--mono);color:var(--amber)}
+.rules li{margin:5px 0}
+.reto{font-size:clamp(20px,5vw,30px);font-weight:800;text-align:center;padding:18px;border-radius:14px;background:linear-gradient(135deg,#2a1717,#1b1d20);border:2px dashed var(--accent);min-height:90px;display:flex;align-items:center;justify-content:center}
+/* comprobador */
+.gtabs{display:flex;gap:6px;margin-bottom:8px}
+.gtabs button{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;padding:8px;font:800 15px Inter;cursor:pointer}
+.gtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.palette{display:flex;flex-wrap:wrap;gap:6px}
+.palette button{border:0;border-radius:8px;padding:7px 10px;font:700 12px Inter;cursor:pointer;color:#111}
+.crow{display:grid;grid-template-columns:10px 1fr 74px auto;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:6px 0}
+.crow .sw{width:10px;height:34px;border-radius:4px}
+.crow input{width:100%;background:#0c0d0e;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:14px Inter}
+.crow input.d{font-family:var(--mono);text-align:center}
+.crow .a{display:flex;gap:3px}
+.crow .a button{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer}
+.checks{list-style:none;padding:0;margin:8px 0}
+.checks li{padding:4px 0;font-size:15px}
+.big{font:700 26px var(--mono)}
+/* models */
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips button{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:10px;padding:6px 10px;font:700 13px Inter;cursor:pointer;text-align:left;line-height:1.2}
+.mchips button small{display:block;color:var(--mut);font-weight:600;font-size:10px}
+.mchips button.on{border-color:var(--accent);background:#2a1717}
+.mrow{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);border-left:6px solid}
+.mrow .tm{font:700 12px var(--mono);color:var(--mut);line-height:1.3}
+.mrow .tm b{display:block;color:var(--txt);font-size:13px}
+.mrow .s{font-weight:800}
+.mrow .w{font-size:13px;color:var(--amber)}
+.mrow .c{font-size:14px;color:#ccc}
+.mrow .so{font-size:13px;color:var(--mut)}
+/* cards */
+.cfil{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cfil button{border:2px solid transparent;border-radius:99px;padding:5px 11px;font:700 12px Inter;cursor:pointer}
+.cfil button.on{border-color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.kc{aspect-ratio:87/56;perspective:800px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.kc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.kc.fl .in{transform:rotateY(180deg)}
+.kc .f,.kc .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden}
+.kc .f{display:flex;flex-direction:column;justify-content:center;padding:12px 14px;color:#111}
+.kc .f small{font:700 10px var(--mono);letter-spacing:.12em;opacity:.7}
+.kc .f em{font-style:normal;font:800 12px Inter;letter-spacing:.06em}
+.kc .f b{font-size:17px;line-height:1.15;margin-top:4px}
+.kc .f .x{position:absolute;right:10px;bottom:8px;font:700 11px var(--mono);opacity:.6}
+.kc .b{transform:rotateY(180deg);background:#f7f5ef;color:#222;padding:10px 12px;font-size:12.5px;line-height:1.3;border-top:8px solid;display:flex;flex-direction:column;gap:4px}
+.kc .b b{font-size:13.5px}
+.kc .b .v{font-size:11.5px;color:#555}
+.kc .b .ln{margin-top:auto;display:flex;gap:6px;font:700 9px var(--mono);color:#888}
+.kc .b .ln span{flex:1;border-top:1px dashed #bbb;padding-top:2px}
+/* live */
+.live{position:fixed;inset:0;background:#0b0b0c;z-index:50;display:none;flex-direction:column;padding:14px;gap:10px}
+.live.on{display:flex}
+.lh{display:flex;justify-content:space-between;align-items:center;font:700 17px var(--mono);color:var(--mut);gap:8px}
+.lnow{flex:1;min-height:0;background:var(--panel);border:4px solid var(--accent);border-radius:20px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:auto}
+.lnow small{font:700 12px var(--mono);letter-spacing:.15em;color:var(--accent)}
+#lT{font-size:clamp(22px,6vw,48px);font-weight:800;line-height:1.1}
+#lTime{font:700 clamp(54px,16vw,130px)/1 var(--mono);margin:8px 0}
+#lTime.warn{color:var(--amber)}#lTime.over{color:var(--red)}
+#lKeys{list-style:none;padding:0;margin:4px auto 0;font-size:clamp(15px,2.6vw,22px);color:#ddd;max-width:760px}
+#lKeys li{margin:3px 0}
+.lnext{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:17px}
+.lnext small{font:700 11px var(--mono);letter-spacing:.15em;color:var(--accent);display:block}
+.lb{display:grid;grid-template-columns:1fr 2fr 2fr;gap:10px}
+.lb .btn{padding:14px;font-size:18px}
+footer{color:var(--mut);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body class="gl">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="f-gl" viewBox="0 0 36 24"><rect width="36" height="24" fill="#fff"/><path d="M0 0 L5 0 L36 20 L36 24 L31 24 L0 4Z" fill="#0b8fd6"/></symbol>
+<symbol id="f-es" viewBox="0 0 36 24"><rect width="36" height="24" fill="#c60b1e"/><rect y="6" width="36" height="12" fill="#ffc400"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+  <div class="lang" id="lang"><button class="cur" id="langCur" aria-label="Idioma"></button><div class="menu" id="langMenu"></div></div>
+  <div class="kick"><span class="gl">Obradoiro de podcast · Sesión 1</span><span class="es">Taller de podcast · Sesión 1</span></div>
+  <h1><span class="gl">Plan da sesión</span><span class="es">Plan de la sesión</span></h1>
+  <div class="meta">
+    <span>📍 <span class="gl">Biblioteca</span><span class="es">Biblioteca</span></span>
+    <label>🕕 <span class="gl">Comeza</span><span class="es">Empieza</span> <input type="text" id="start" value="18:00" inputmode="numeric" maxlength="5"></label>
+    <span id="endTxt"></span>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+
+<!-- ============ PLAN ============ -->
+<section class="view" id="v-plan">
+  <div class="now" id="nowBox"></div>
+  <div class="row">
+    <button class="btn pri" id="goLive">▶ <span class="gl">Modo sesión</span><span class="es">Modo sesión</span></button>
+    <a class="btn" id="tutLink" href="#" style="text-decoration:none">📘 <span class="gl">Titorial</span><span class="es">Tutorial</span></a>
+  </div>
+  <div class="tl" id="tl"></div><div class="tls" id="tls"></div>
+  <h2><span class="gl">As partes</span><span class="es">Las partes</span></h2>
+  <div class="row"><span class="tot" id="tot"></span><button class="btn sm" id="reset">↺ <span class="gl">Tempos orixinais</span><span class="es">Tiempos originales</span></button></div>
+  <div id="blocks"></div>
+  <h2><span class="gl">Obxectivos do obradoiro</span><span class="es">Objetivos del taller</span></h2>
+  <div class="objs" id="objs"></div>
+  <h2><span class="gl">Normas do estudio</span><span class="es">Normas del estudio</span></h2>
+  <div class="card" id="rules"></div>
+  <h2><span class="gl">Material (antes de empezar)</span><span class="es">Material (antes de empezar)</span></h2>
+  <div class="card chk" id="mat"></div>
+</section>
+
+<!-- ============ XOGO ============ -->
+<section class="view" id="v-xogo">
+  <h2 style="margin-top:14px"><span class="gl">🃏 O xogo da escaleta</span><span class="es">🃏 El juego de la escaleta</span></h2>
+  <p class="lead"><span class="gl">Cada grupo constrúe un programa de <b>20 minutos</b> poñendo en fila as tarxetas de cores. No reverso anotan duración e voces co rotulador borrable.</span><span class="es">Cada grupo construye un programa de <b>20 minutos</b> poniendo en fila las tarjetas de colores. En el reverso anotan duración y voces con el rotulador borrable.</span></p>
+  <h3><span class="gl">Código de cores</span><span class="es">Código de colores</span></h3>
+  <div class="leg" id="leg"></div>
+  <h3><span class="gl">Fases (20 min)</span><span class="es">Fases (20 min)</span></h3>
+  <div id="phases"></div>
+  <button class="btn pri" id="phLive">⏱ <span class="gl">Cronómetro das fases</span><span class="es">Cronómetro de las fases</span></button>
+  <h3><span class="gl">Regras</span><span class="es">Reglas</span></h3>
+  <div class="card rules" id="rulesG"></div>
+  <h3><span class="gl">Carta reto</span><span class="es">Carta reto</span></h3>
+  <div class="reto" id="reto"></div>
+  <div class="row" style="margin-top:8px;justify-content:center"><button class="btn pri" id="retoBtn">🎲 <span class="gl">Sacar reto</span><span class="es">Sacar reto</span></button></div>
+  <h3><span class="gl">Comprobador de escaletas</span><span class="es">Comprobador de escaletas</span></h3>
+  <p class="lead"><span class="gl">Pasa aquí a fila de tarxetas de cada grupo: suma o tempo e revisa as regras.</span><span class="es">Pasa aquí la fila de tarjetas de cada grupo: suma el tiempo y revisa las reglas.</span></p>
+  <div class="card">
+    <div class="gtabs" id="gtabs"></div>
+    <input id="gname" style="width:100%;background:#0c0d0e;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 15px Inter;margin-bottom:8px">
+    <div class="tl thin" id="ctl"></div><div class="tls" id="ctls"></div>
+    <div class="row" style="justify-content:space-between;margin:8px 0"><span class="big" id="ctot"></span><button class="btn sm" id="cclr">🗑️ <span class="gl">Baleirar</span><span class="es">Vaciar</span></button></div>
+    <ul class="checks" id="cchecks"></ul>
+    <div id="crows"></div>
+    <div style="font-size:13px;color:var(--mut);margin:8px 0 4px"><span class="gl">＋ Engadir tarxeta:</span><span class="es">＋ Añadir tarjeta:</span></div>
+    <div class="palette" id="palette"></div>
+  </div>
+</section>
+
+<!-- ============ MODELOS ============ -->
+<section class="view" id="v-modelos">
+  <h2 style="margin-top:14px"><span class="gl">📚 Modelos de escaleta (20')</span><span class="es">📚 Modelos de escaleta (20')</span></h2>
+  <p class="lead"><span class="gl">Os mesmos modelos impresos. Escolle un para proxectalo e analizalo.</span><span class="es">Los mismos modelos impresos. Elige uno para proyectarlo y analizarlo.</span></p>
+  <div class="mchips" id="mchips"></div>
+  <div id="model"></div>
+</section>
+
+<!-- ============ TARXETAS ============ -->
+<section class="view" id="v-tarxetas">
+  <h2 style="margin-top:14px"><span class="gl">🎴 Kit de tarxetas</span><span class="es">🎴 Kit de tarjetas</span></h2>
+  <p class="lead"><span class="gl">Toca unha tarxeta para darlle a volta. «×4» = copias que saen ao imprimir o kit.</span><span class="es">Toca una tarjeta para darle la vuelta. «×4» = copias que salen al imprimir el kit.</span></p>
+  <div class="cfil" id="cfil"></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<footer><span class="gl">Obradoiro de podcast · CMUS da Coruña · Tarxetas e modelos en castelán, como na versión impresa.</span><span class="es">Taller de podcast · CMUS de A Coruña · Tarjetas y modelos en castellano, como en la versión impresa.</span></footer>
+</div>
+
+<div class="live" id="live">
+  <div class="lh"><span id="lClock"></span><span id="lLeft"></span><button class="btn" id="lClose">✕</button></div>
+  <div class="lnow" id="lNowBox"><small><span class="gl">AGORA</span><span class="es">AHORA</span></small><div id="lT"></div><div id="lTime"></div><ul id="lKeys"></ul></div>
+  <div class="tl thin" id="lTL"></div>
+  <div class="lnext"><small><span class="gl">DESPOIS</span><span class="es">DESPUÉS</span></small><span id="lNext"></span></div>
+  <div class="lb"><button class="btn" id="lPrev">◀</button><button class="btn pri" id="lPlay"></button><button class="btn" id="lNextB"></button></div>
+</div>
+
+<script>
+/* Ligazón ao titorial: cambiar cando estea en Vercel */
+const TUT='./';
+/* ---------- CÓDIGO DE CORES ---------- */
+const COL={
+ az:{h:'#3d8bff',n:['Azul','Azul'],k:['Apertura / Peche','Apertura / Cierre']},
+ am:{h:'#f5d330',n:['Amarelo','Amarillo'],k:['Ráfagas / Efectos','Ráfagas / Efectos']},
+ na:{h:'#ff9a3a',n:['Laranxa','Naranja'],k:['Cuñas / Avisos','Cuñas / Avisos']},
+ ve:{h:'#33d17a',n:['Verde','Verde'],k:['Entrevista','Entrevista']},
+ tu:{h:'#2ec4c4',n:['Turquesa','Turquesa'],k:['Público','Público']},
+ li:{h:'#a46bff',n:['Lila','Lila'],k:['Contido / Monográfico','Contenido / Monográfico']},
+ ro:{h:'#ff6bc8',n:['Rosa','Rosa'],k:['Música / Lectura / Xogo','Música / Lectura / Juego']},
+ bl:{h:'#e8e8e8',n:['Branco','Blanco'],k:['Comodín','Comodín']}
+};
+const CK=Object.keys(COL);
+
+/* ---------- TARXETAS (texto como no kit impreso) ---------- */
+// [cor, etiqueta, título, descrición, voces, son, copias]
+const CARDS=[
+ ['az','APERTURA','Saludo y Titulares Alegres','Damos la bienvenida con energía y adelantamos las 3 cosas más importantes que vamos a contar hoy.','Presentador/a y copresentador/a','Sintonía',4],
+ ['az','APERTURA','Pregunta Misteriosa o Escena','Empezamos con una adivinanza, pregunta curiosa o escena emocionante antes de presentar el tema.','Presentador/a + Voz','Intriga / ambiente',4],
+ ['az','APERTURA','Presentación de Invitado / Especial','Contamos a quién dedicamos el programa hoy (invitado/a, compositora o monográfico) y damos paso.','Presentador/a','Música principal',4],
+ ['az','APERTURA','Buzón Abierto y Pregunta del Día','Saludamos a los oyentes, lanzamos la pregunta del día y explicamos cómo enviar mensajes o llamar.','Presentador/a + Saludos','Acústica alegre',4],
+ ['az','CIERRE','Resumen y Despedida Alegre','Recordamos lo mejor del programa, damos las gracias a todo el equipo y nos despedimos hasta el próximo.','Presentador/a + Equipo','Canción final',4],
+ ['az','CIERRE','Reto Final y Canción','Lanzamos una pregunta o adivinanza para el próximo programa, saludamos y cerramos con música.','Presentador/a + Técnico/a','Sintonía final',4],
+ ['az','CIERRE','Despedida con Invitado y Créditos','Agradecemos la visita al invitado/a, nombramos a quienes participan y cerramos con la sintonía.','Entrevistador/a + Invitado/a','Música final',4],
+ ['az','CIERRE','Despedida y Pieza Musical Final','Nos despedimos y damos las gracias antes de dejar sonar la última obra o canción hasta el cierre.','Presentador/a','Pieza completa bajando',4],
+ ['am','RÁFAGA','Ráfaga Musical Rápida','Sonido corto de batería, guitarra o acorde instrumental para avisar de que cambiamos de sección.','Técnico/a (sin hablar)','Melodía (10–15 s)',6],
+ ['am','EFECTO','Efectos Sonoros del Lugar','Sonidos reales (pasos, lluvia, patio, laboratorio, estadio o pasar hojas) para viajar a otra escena.','Técnico/a (sin hablar)','Ambiente (10–15 s)',6],
+ ['am','EFECTO','Sonido de Juego, Timbre o Silbato','Campana, timbre, silbato o cronómetro que marca el inicio de un concurso, turno o preguntas rápidas.','Técnico/a de sonido','Timbre / silbato (10 s)',6],
+ ['am','SEPARADOR','Cambio de Bloque o Recta Final','Sintonía breve con el nombre del programa o melodía que anuncia que entramos en la recta final.','Técnico/a o voz grabada','Acorde (10 s)',6],
+ ['na','CUÑA / AVISO','Aviso de la Radio o del Colegio','Anuncio corto recordando el nombre de nuestra emisora, taller o colegio y dónde volver a escucharnos.','Voz grabada / anunciante','Pop alegre (20 s)',4],
+ ['na','CUÑA / AVISO','Agenda Cultural o Deportiva','Aviso breve sobre actividades de la biblioteca, exposiciones, torneos escolares o conciertos del barrio.','Voz grabada','Música moderna suave (20 s)',4],
+ ['na','CUÑA / AVISO','Aviso para Participar en Directo','Recordatorio rápido de cómo enviar notas de voz, mensajes escritos o llamadas para salir en el programa.','Voz del programa','Música + teléfono (20 s)',4],
+ ['na','PAUSA BREVE','Dato Relámpago o Cambio de Bloque','Pequeña pausa entre dos bloques largos con una curiosidad rápida o el avance de lo que viene después.','Copresentador/a','Nota musical suave (15 s)',4],
+ ['ve','ENTREVISTA','Charla con Invitado/a Especial','Hacemos 4 o 5 preguntas a un profesor, compañero, artista o deportista sobre su trabajo o afición.','Entrevistador/a + Invitado/a','Voces limpias',4],
+ ['ve','ENTREVISTA','Entrevista a Experto/a o Científico/a','Charla en el estudio o por teléfono con alguien que sabe mucho de un tema para entender cómo funciona.','Presentador/a + Experto/a','Sin música',4],
+ ['ve','ENTREVISTA','Entrevista a Personaje o Compositora','Un miembro del grupo se mete en el papel de un personaje histórico o una compositora y responde preguntas.','Entrevistador/a + Personaje','Sin música',4],
+ ['ve','ENTREVISTA','Batería de Preguntas Rápidas','6 preguntas cortas y directas al invitado/a sobre sus gustos, manías, recuerdos y planes futuros.','Entrevistador/a + Invitado/a','Rítmica suave',4],
+ ['tu','PARTICIPACIÓN','El Consultorio de los Oyentes','Escuchamos 2 o 3 notas de voz o preguntas escritas por compañeros y damos consejos prácticos.','Presentador/a + Ayudante','Acústica + timbre',4],
+ ['tu','PÚBLICO','Opiniones en el Patio o la Calle','Ponemos respuestas cortas grabadas fuera del estudio para saber qué opina la gente sobre el tema.','Reportero/a + Voces grabadas','Ambiente',4],
+ ['tu','PARTICIPACIÓN','Llamada de Oyente en Directo','Hablamos por teléfono con un oyente o compañero de otra clase para que nos cuente su experiencia.','Presentador/a + Oyente','Sin música',4],
+ ['tu','PÚBLICO','Mensajes y Canción Dedicada','Leemos los mejores trucos, saludos o dedicatorias que han enviado los oyentes a un amigo o familiar.','Presentador/a + Ayudante','Piano suave',4],
+ ['li','CONTENIDO','Noticias del Cole, Barrio o Deportes','Contamos las noticias más importantes de la semana o el resumen del partido y las mejores jugadas.','Presentador/a + Reportero/a','Fondo rítmico',4],
+ ['li','MONOGRÁFICO','Biografía, Vida y Época','Contamos quién fue nuestro protagonista (por ejemplo, una compositora), dónde vivió y qué retos superó.','Presentador/a + Narrador/a','Fondo suave',4],
+ ['li','CONTENIDO','¿Cómo Funciona? / Análisis','Explicamos paso a paso un invento, un fenómeno científico, una jugada clave o el estilo de una obra.','Presentador/a + Comentarista','Sin música',4],
+ ['li','MONOGRÁFICO','Curiosidades, Legado y Planes','Contamos anécdotas sorprendentes, por qué sigue siendo importante hoy o recomendamos cine y planes.','Colaborador/a + Presentador/a','Melodía suave',4],
+ ['ro','MÚSICA','Audición de Obra o Canción','Presentamos brevemente una pieza musical o canción clave y la escuchamos en primer plano sin hablar encima.','Presentador/a + Música','Obra / canción',4],
+ ['ro','LECTURA','Lectura Dramatizada o de Texto','Leemos en voz alta un párrafo de un libro, una carta real de la protagonista o un guion teatralizado.','Voz lectura + Colaborador/a','Piano suave',4],
+ ['ro','DEBATE','Mesa de Opinión (2 o 3 Voces)','Dos o tres participantes comparten puntos de vista distintos sobre un tema con turnos ordenados y respeto.','Moderador/a + Participantes','Sin música',4],
+ ['ro','JUEGO','Concurso: ¿Verdadero o Falso? / Adivina','Juego rápido de 3 o 4 preguntas sorprendentes o fragmentos musicales para adivinar qué es cierto.','Presentador/a + Concursantes','Concurso',4],
+ ['bl','COMODÍN','Sección Inventada por el Grupo','El grupo inventa la sección: nombre, qué pasa y quién habla, duración y música o sonido.','Lo decide el grupo','Lo decide el grupo',8]
+];
+
+/* ---------- MODELOS DE ESCALETA 20' (texto como no PDF) ---------- */
+// cada fila: [cor, segundos, sección, interveñen, contido, son]
+const MODELS=[
+{n:'01',tipo:'PROGRAMA VARIADO',ritmo:'Alegre / Variado',t:'Programa de Mañana Rápido y Variado',d:'Estructura para empezar el día combinando información útil, noticias cortas, una recomendación cultural y mensajes de los oyentes en bloques breves.',
+ r:[['az',90,'Saludo y Resumen','Presentador/a','Bienvenida al programa y avance de las 3 cosas más importantes que vamos a contar hoy.','Música principal del programa + música pop alegre de fondo.'],
+ ['am',10,'Sonido de Noticias','Técnico/a de sonido','Sonido corto que avisa de que empiezan las noticias.','Música corta con tambores (10s).'],
+ ['li',200,'Noticias Rápidas','Periodista + Voces grabadas','Repaso a las 4 noticias más importantes del día (del barrio, del país y del mundo) con voces de protagonistas.','Música suave de fondo para dar ritmo a las noticias.'],
+ ['am',10,'Separador Tiempo','Técnico/a de sonido','Música breve para pasar a la información del tiempo y el tráfico.','Melodía corta y ligera (10s).'],
+ ['li',140,'El Tiempo y Curiosidades','Presentador/a + Ayudante','Qué tiempo va a hacer hoy, cómo están las calles y una curiosidad divertida comentada.','Música tranquila de guitarra alegre de fondo.'],
+ ['na',60,'Anuncios y Avisos','Voz grabada','Dos anuncios cortos o avisos de otros programas y música de entrada a la entrevista.','Música de anuncios + melodía de entrada (10s).'],
+ ['ve',350,'El Tema del Día','Presentador/a + Invitado/a','Charla por teléfono o en el estudio con alguien experto sobre un tema interesante del día.','Sin música (solo se escuchan las voces con claridad).'],
+ ['na',15,'Anuncio de Cultura','Voz del programa','Aviso corto para presentar la sección de libros, cine y actividades.','Música moderna suave (15s).'],
+ ['li',205,'Libros, Cine y Planes','Colaborador/a cultural','Recomendación de un libro, una película nueva o un plan divertido para hacer esta tarde.','Música de la película recomendada + melodía tranquila.'],
+ ['az',120,'Despedida y Canción','Presentador/a + Equipo','Lectura rápida de mensajes de los oyentes, despedida y canción final hasta el próximo día.','Canción alegre que va bajando de volumen al final.']],
+ c:'Hacer los cambios entre secciones de forma rápida sin dejar música sola más de 15 segundos. Si la entrevista se alarga, acortar 1 minuto de la sección de Libros, Cine y Planes.'},
+{n:'02',tipo:'CHARLA CON INVITADO',ritmo:'Tranquilo / De charla',t:'Entrevista en Profundidad',d:'Programa centrado en una sola persona invitada, dividido en tres partes de charla con una pausa musical para conocer mejor su vida y su trabajo.',
+ r:[['az',110,'Presentación del Invitado','Entrevistador/a','Contamos quién nos visita hoy, a qué se dedica y le damos la bienvenida al estudio.','Música del programa + piano suave de fondo.'],
+ ['am',10,'Música de Entrada','Voz del programa','Sonido corto que da paso al comienzo de la entrevista.','Melodía instrumental tranquila (10s).'],
+ ['ve',330,'Parte 1: Sus Inicios','Entrevistador/a + Invitado/a','Charla sobre cómo empezó en su profesión, sus recuerdos y qué le motivó a dedicarse a ello.','Sin música (charla tranquila y cercana).'],
+ ['ro',60,'Pausa Musical','Invitado/a (presenta)','Escuchamos un trozo de una canción elegida por el invitado mientras explica por qué le gusta.','Canción favorita del invitado (pop, rock o jazz).'],
+ ['na',20,'Aviso de la Radio','Voz grabada','Anuncio corto de nuestra radio o colegio y recuerdo de dónde escucharnos.','Música suave de fondo (20s).'],
+ ['ve',330,'Parte 2: Su Proyecto Actual','Entrevistador/a + Invitado/a','Hablamos de su nuevo libro, trabajo, espectáculo o proyecto en el que participa ahora.','Sin música + 1 grabación corta si hace falta.'],
+ ['am',10,'Sonido Preguntas Rápidas','Técnico/a de sonido','Sonido divertido para avisar de que empieza el juego de preguntas rápidas.','Sonido de reloj o tambores rápidos (10s).'],
+ ['ve',210,'Parte 3: Preguntas Rápidas','Entrevistador/a + Invitado/a','6 preguntas cortas y directas sobre sus gustos, curiosidades y planes para el futuro.','Música rítmica suave de fondo.'],
+ ['az',120,'Despedida y Gracias','Entrevistador/a + Invitado/a','Recordamos dónde ver o leer su trabajo, le damos las gracias y nos despedimos.','Música final del programa.']],
+ c:'No poner canciones demasiado largas; la pausa del minuto 07:30 sirve para descansar un poco antes de la segunda parte de la entrevista.'},
+{n:'03',tipo:'PROGRAMA DE NOTICIAS',ritmo:'Serio / Ordenado',t:'Informativo de Noticias y Explicación',d:'Programa de noticias que cuenta primero lo más importante del día, luego lo explica con calma y termina con un repaso rápido de economía y deportes.',
+ r:[['az',80,'Titulares del Día','Presentador/a de noticias','Lectura clara de las cuatro noticias principales con frases cortas de sus protagonistas.','Música seria de noticias + golpes de sonido.'],
+ ['am',10,'Sonido de Portada','Técnico/a de sonido','Sonido corto para dar paso a la noticia más importante del día.','Golpe musical grave (10s).'],
+ ['li',290,'La Noticia Principal','Presentador/a + Reportero/a + Testigos','Explicación completa del tema más importante: qué ha pasado, dónde y qué dicen los testigos.','Sin música + 3 grabaciones de protagonistas.'],
+ ['am',10,'Separador Explicación','Técnico/a de sonido','Sonido breve para presentar a la persona que nos va a explicar la noticia.','Melodía electrónica corta (10s).'],
+ ['ve',280,'Entendemos la Noticia','Presentador/a + Experto/a','Llamada o charla con un experto para entender por qué ha ocurrido y qué pasará después.','Sin música (llamada telefónica limpia).'],
+ ['na',20,'Aviso de Noticias','Voz grabada','Recordatorio de horarios de noticias y entrada al bloque de noticias breves.','Música de la sección de noticias (20s).'],
+ ['li',230,'Otras Noticias Breves','Segundo/a presentador/a','Cuatro noticias cortas sobre sociedad, medioambiente y lo que pasa en otros países.','Sonidos cortos de 3s entre noticia y noticia.'],
+ ['am',10,'Separador Deportes','Técnico/a de sonido','Sonido rápido para pasar a economía y deportes.','Melodía rápida y animada (10s).'],
+ ['li',180,'Dinero y Deportes','Reportero/a Economía + Deportes','Noticias sobre precios y consumo (1:30) y resultados o partidos importantes (1:30).','Música rápida de fondo para esta sección.'],
+ ['az',90,'Resumen Final y Cierre','Presentador/a + Equipo','Repaso muy rápido de las noticias más importantes, el tiempo de mañana y despedida.','Música de noticias hasta el final del tiempo.']],
+ c:'Vigilar bien el reloj en las noticias breves para que Dinero y Deportes empiecen justo en el minuto 15:30.'},
+{n:'04',tipo:'MESA DE OPINIÓN',ritmo:'Participativo / Dialogado',t:'Tertulia y Debate entre Tres Personas',d:'Mesa de charla con un moderador y tres participantes con ideas distintas que debaten con respeto sobre un tema actual.',
+ r:[['az',110,'Explicación del Tema','Moderador/a','Contamos cuál es el tema del debate de hoy y presentamos a las tres personas invitadas.','Música de debate (tambores y cuerda).'],
+ ['am',10,'Sonido Primera Ronda','Técnico/a de sonido','Sonido corto que marca el inicio del turno de palabra.','Sonido de campana o golpe rítmico (10s).'],
+ ['ro',420,'Primera Ronda: ¿Qué pasa?','Moderador/a + 3 Participantes','Cada participante da su primera opinión (1 minuto cada uno) y luego dialogan entre ellos.','Sin música (para entender bien todas las voces).'],
+ ['tu',90,'Anuncio + Opinión de la Calle','Voz grabada + Voces calle','Un anuncio corto (20s) y opiniones grabadas en la calle o el patio para animar el debate (1:10).','Música de anuncio + voces grabadas fuera.'],
+ ['ro',410,'Segunda Ronda: Soluciones','Moderador/a + 3 Participantes','Debate centrado en proponer ideas y soluciones tras escuchar lo que opina la gente.','Sin música (sonido limpio en la mesa).'],
+ ['am',10,'Sonido Turno Final','Técnico/a de sonido','Aviso sonoro para pasar a las conclusiones finales de cada participante.','Sonido de cronómetro rápido (10s).'],
+ ['ro',90,'Turno Final (30s cada uno)','3 Participantes (30s c/u)','Cada invitado tiene 30 segundos sin que nadie le interrumpa para resumir su idea principal.','Música suave de fondo + timbre a los 30s.'],
+ ['az',60,'Resumen y Despedida','Moderador/a','Damos las gracias a los participantes, lanzamos una pregunta a los oyentes y nos despedimos.','Música final del debate.']],
+ c:'Quien modera debe repartir bien el tiempo en los minutos 05:00 y 14:00 para que nadie hable demasiado y todos lleguen al Turno Final.'},
+{n:'05',tipo:'PROGRAMA MUSICAL',ritmo:'Melódico / Entretenido',t:'Especial Musical y Canciones con Historia',d:'Programa dedicado a un grupo, cantante o estilo musical, combinando cuatro canciones con historias curiosas sobre cómo se crearon.',
+ r:[['az',90,'Presentación Musical','Presentador/a musical','Presentamos al artista o estilo del programa mientras suena el principio de la primera canción.','Parte instrumental inicial de la Canción 1.'],
+ ['ro',210,'Canción 1: La Más Famosa','Música (sin hablar)','Escuchamos entera la canción más conocida o importante de este especial.','Canción principal del artista o estilo.'],
+ ['am',10,'Nombre del Programa','Voz grabada','Sonido corto que recuerda el nombre de nuestro programa musical.','Voz cantada corta + acorde musical (10s).'],
+ ['li',80,'Curiosidad de la Canción','Presentador/a musical','Contamos una anécdota divertida sobre cómo se grabó y presentamos el segundo tema.','Música instrumental suave + sonido de disco.'],
+ ['ro',200,'Canción 2: Una Sorpresa','Música (sin hablar)','Una canción menos conocida o en directo que muestra otro lado del artista.','Canción acústica o grabada en concierto.'],
+ ['na',25,'Anuncio o Lista Musical','Voz grabada','Anuncio corto o invitación a escuchar todas estas canciones en nuestra lista.','Música moderna alegre de fondo (25s).'],
+ ['li',105,'Habla el Artista','Presentador/a + Artista (grabado)','Escuchamos un trozo corto donde el propio artista explica qué significa su música.','Música muy suave debajo de su voz.'],
+ ['ro',200,'Canción 3: Nueva Versión','Música (sin hablar)','Canción más moderna o influida por el estilo que estamos escuchando hoy.','Canción actual o versión moderna.'],
+ ['am',10,'Sonido Recta Final','Técnico/a de sonido','Melodía corta para avisar de que llega la última canción del programa.','Melodía corta alegre (10s).'],
+ ['az',270,'Despedida y Canción 4','Presentador/a + Música final','Nos despedimos y damos las gracias (01:00) antes de dejar sonar la última canción entera (03:30).','Última canción completa bajando al final.']],
+ c:'Medir antes cuánto dura cada canción; si una dura 04:00 minutos, hablar 30 segundos menos en "Curiosidad de la Canción" para no cortarla.'},
+{n:'06',tipo:'CIENCIA Y TECNOLOGÍA',ritmo:'Curioso / Educativo',t:'Ciencia Divertida e Inventos',d:'Programa para entender inventos, naturaleza y ciencia con palabras fáciles, ejemplos de la vida diaria y un juego de verdadero o falso.',
+ r:[['az',110,'La Gran Pregunta','Presentador/a científico','Lanzamos una pregunta curiosa sobre algo que vemos todos los días y que tiene explicación científica.','Música de ciencia + sonidos curiosos.'],
+ ['am',10,'Sonido Laboratorio','Técnico/a de sonido','Sonido divertido para entrar en la explicación del experimento o tema.','Efectos de laboratorio / burbujas (10s).'],
+ ['li',290,'¿Cómo Funciona?','Presentador/a científico','Explicamos paso a paso el invento o fenómeno usando ejemplos fáciles de imaginar.','Música electrónica tranquila de fondo.'],
+ ['na',20,'Anuncio Ciencia / Museo','Voz del programa','Aviso sobre actividades científicas o museos y entrada a la entrevista.','Música moderna suave (20s).'],
+ ['ve',320,'Charla con un Científico','Presentador/a + Científico/a','Entrevista con alguien que investiga o trabaja en ciencia para que cuente su día a día.','Sin música (se escucha la entrevista limpia).'],
+ ['am',10,'Sonido de Concurso','Técnico/a de sonido','Sonido alegre para empezar el juego de adivinar qué es verdad y qué es mentira.','Melodía divertida de concurso (10s).'],
+ ['ro',170,'¿Verdadero o Falso?','Presentador/a + Ayudante','Comprobamos tres creencias populares sobre ciencia para descubrir si son ciertas o falsas.','Música animada + sonidos de acierto y error.'],
+ ['li',180,'Nuevos Inventos','Reportero/a de tecnología','Tres noticias cortas sobre inventos nuevos, espacio o tecnología de esta semana.','Música tecnológica suave + sonidos cortos.'],
+ ['az',90,'El Reto y Despedida','Presentador/a científico','Dejamos una adivinanza científica para resolver en el próximo programa y nos despedimos.','Música final alegre del programa.']],
+ c:'Usar efectos de sonido sencillos en "¿Cómo Funciona?" para que los oyentes puedan imaginar mejor lo que se está explicando.'},
+{n:'07',tipo:'HISTORIA CONTADA',ritmo:'De película / Envolvente',t:'Reportaje Sonoro o Historia Real',d:'Historia real contada en tres partes como si fuera una película para los oídos, mezclando narración, sonidos reales del lugar, entrevistas y música.',
+ r:[['az',135,'Escena de Inicio','Narrador/a + Protagonista','Empezamos directamente en un momento emocionante de la historia antes de decir el título.','Sonidos reales del lugar + música de misterio suave.'],
+ ['am',20,'Título del Reportaje','Voz del narrador/a','Suena la música principal del reportaje y decimos el título y quién lo hace.','Música principal de piano y violines (20s).'],
+ ['li',325,'Parte 1: El Lugar y Personajes','Narrador/a + Protagonistas','Describimos dónde ocurre la historia, conocemos a los protagonistas y cuál es su reto.','Música suave de guitarra + sonidos de ambiente.'],
+ ['am',15,'Pausa de Sonidos Reales','Solo sonidos (sin hablar)','15 segundos escuchando solo sonidos del lugar (pasos, agua, calle) para cambiar de escena.','Sonidos reales del entorno (15s).'],
+ ['li',365,'Parte 2: El Problema y Giro','Narrador/a + Testigos','Contamos las dificultades que aparecen en la historia y el momento en que todo cambia.','Música con un poco de emoción o suspense.'],
+ ['na',15,'Pausa Breve','Narrador/a','Recordatorio rápido de quién produce el programa antes de contar el final.','Nota musical suave mantenida (15s).'],
+ ['li',235,'Parte 3: El Desenlace','Narrador/a + Protagonistas','Contamos cómo termina la historia y qué han aprendido los protagonistas tras vivirla.','Música emotiva que va subiendo poco a poco.'],
+ ['az',90,'Final y Créditos','Narrador/a','Contamos qué pasó después y nombramos a todas las personas que han participado.','Música principal completa + 2s de silencio final.']],
+ c:'No dejar que el narrador hable más de 45 segundos seguidos sin meter un sonido real, una voz de protagonista o un cambio de música.'},
+{n:'08',tipo:'ARTE Y TIEMPO LIBRE',ritmo:'Alegre / Variado',t:'Programa Cultural y Recomendaciones',d:'Guía semanal de cultura y tiempo libre dividida por temas (libros, cine y series, teatro o exposiciones y música) con recomendaciones fáciles.',
+ r:[['az',90,'Avance Cultural','Presentador/a cultural','Saludo y adelanto de las cuatro recomendaciones de hoy con trocitos de películas y música.','Música pop alegre + fragmentos de películas.'],
+ ['am',8,'Sonido de Libros','Técnico/a de sonido','Sonido corto para avisar de que empieza la sección de lectura.','Guitarra suave + sonido de pasar hojas (8s).'],
+ ['ro',254,'Libros y Lecturas','Colaborador/a + Voz lectura','Recomendación del libro destacado de la semana y lectura en voz alta de un párrafo bonito.','Piano tranquilo de fondo mientras se lee.'],
+ ['am',8,'Sonido de Cine','Técnico/a de sonido','Sonido corto que da paso a las recomendaciones de cine y series.','Sonido de cine + golpe de música épica (8s).'],
+ ['li',280,'Cine y Series','Colaborador/a de cine','Contamos sin desvelar el final qué tal está el estreno de cine y recomendamos una serie.','Música de la película + escena corta de diálogo.'],
+ ['na',20,'Aviso de Actividades','Voz grabada','Anuncio corto sobre actividades culturales del barrio o de la ciudad.','Música jazz alegre y suave (20s).'],
+ ['ve',262,'Artistas Cercanos','Presentador/a + Artista local','Entrevista corta con alguien de nuestra ciudad o colegio que hace teatro, pintura o danza.','Sin música (charla cercana y limpia).'],
+ ['am',8,'Sonido de Música','Técnico/a de sonido','Sonido breve para presentar las novedades musicales.','Acorde de guitarra eléctrica alegre (8s).'],
+ ['ro',180,'Discos y Conciertos','Colaborador/a musical','Recomendación de una canción o disco nuevo y aviso de próximos conciertos.','Canción nueva destacada (01:15 en primer plano).'],
+ ['az',90,'Planes Gratis y Cierre','Presentador/a cultural','Tres ideas gratuitas para disfrutar el fin de semana y despedida del programa.','Música alegre de salida.']],
+ c:'Cada tema tiene su propio sonido corto al empezar para que quien escucha sepa enseguida que cambiamos de sección.'},
+{n:'09',tipo:'PROGRAMA DE DEPORTES',ritmo:'Rápido / Emocionante',t:'Actualidad Deportiva y Jugadas Clave',d:'Repaso emocionante a la jornada deportiva, mezclando los mejores momentos, explicación de las jugadas, otros deportes y los próximos partidos.',
+ r:[['az',90,'Pitido Inicial','Presentador/a + Narrador/a','Resultados principales y narración emocionante del gol o jugada más importante de la jornada.','Música rock emocionante + aplausos de estadio.'],
+ ['am',10,'Sonido Marcador','Técnico/a de sonido','Sonido corto para dar paso al resumen del partido principal.','Silbato de árbitro + tambores (10s).'],
+ ['li',280,'El Partido Estrella','Reportero/a + Jugadores','Resumen del partido más importante, qué dijeron los jugadores al acabar y cómo va la tabla.','Sin música + 2 voces de protagonistas.'],
+ ['am',10,'Separador Jugadas','Técnico/a de sonido','Sonido rápido para pasar a analizar cómo jugaron los equipos.','Melodía electrónica rápida (10s).'],
+ ['li',280,'La Pizarra del Partido','Presentador/a + Comentarista','Explicación sencilla de por qué ganó o perdió el equipo, las mejores jugadas y los cambios.','Sin música (charla clara en el estudio).'],
+ ['na',20,'Anuncio Deportivo','Voz grabada','Anuncio sobre deportes en el barrio, torneos o actividades físicas.','Música rock animada de fondo (20s).'],
+ ['ve',240,'Otros Deportes y Equipos','Reportero/a + Deportista local','Noticias de baloncesto, atletismo, ciclismo o equipos escolares de nuestra zona.','Música rítmica rápida + 1 voz invitada.'],
+ ['li',180,'Lesionados y Fichajes','Presentador/a + Reportero/a','Última hora sobre jugadores lesionados y nuevos fichajes de los equipos.','Música rápida de fondo para dar emoción.'],
+ ['az',90,'Próximos Partidos y Cierre','Presentador/a + Comentarista','Horarios de los partidos de la próxima semana, apuestas amistosas y despedida.','Música final deportiva.']],
+ c:'Elegir frases cortas de los jugadores (de unos 20 segundos como máximo) para que el programa sea muy dinámico y divertido.'},
+{n:'10',tipo:'PROGRAMA PARTICIPATIVO',ritmo:'Cercano / Amigable',t:'Consultorio y Mensajes de los Oyentes',d:'Programa hecho junto con los oyentes, donde escuchamos sus notas de voz, respondemos a sus dudas, hablamos por teléfono y dedicamos canciones.',
+ r:[['az',110,'Buzón Abierto','Presentador/a + Voces oyentes','Saludo cariñoso, presentamos la pregunta del día y explicamos cómo enviar mensajes.','Música acústica alegre + mezcla de saludos.'],
+ ['am',10,'Sonido de Mensajes','Técnico/a de sonido','Sonido divertido para abrir el buzón de notas de voz.','Sonido de mensaje recibido + melodía (10s).'],
+ ['tu',320,'El Consultorio (3 Dudas)','Presentador/a + Ayudante + 3 Oyentes','Escuchamos 3 audios de oyentes con preguntas o dudas y les damos consejos prácticos.','Música suave de fondo + timbre entre dudas.'],
+ ['na',20,'Aviso para Participar','Voz del programa','Recordatorio de cómo mandar mensajes o llamar para salir en el programa.','Música alegre + sonido de teléfono (20s).'],
+ ['ve',290,'Llamada en Directo','Presentador/a + Oyente al teléfono','Hablamos por teléfono en directo con un oyente para que nos cuente su experiencia o historia.','Sin música (para oír muy bien la llamada).'],
+ ['am',10,'Sonido Recomendaciones','Técnico/a de sonido','Sonido corto para pasar a leer los mensajes escritos.','Melodía acústica rápida (10s).'],
+ ['tu',200,'Vuestros Consejos','Presentador/a + Ayudante','Leemos los mejores trucos, ideas o recomendaciones que nos han escrito los oyentes.','Música alegre de piano o ukelele de fondo.'],
+ ['ro',150,'La Canción Dedicada','Presentador/a + Oyente (mensaje)','Leemos la dedicatoria de un oyente a un amigo o familiar y ponemos su canción favorita.','Canción elegida por el oyente (01:30).'],
+ ['az',90,'Pregunta Próxima y Cierre','Presentador/a + Equipo','Lanzamos la pregunta para el próximo programa, damos las gracias a todos y nos despedimos.','Música cálida de despedida.']],
+ c:'Tener siempre 2 audios guardados de reserva por si falla la llamada de teléfono en directo.'},
+{n:'Extra',tipo:'ESPECIAL MONOGRÁFICO',ritmo:'Melódico y narrativo',t:'Monográfico sobre una Compositora',d:'Ejemplo de referencia para analizar en grupo: programa dedicado a descubrir la vida, época y obras de una compositora, combinando biografía, audiciones y dramatización.',
+ r:[['az',90,'Presentación del Especial','Presentador/a','Presentamos a la compositora protagonista de hoy mientras suena el inicio de su obra más célebre.','Fragmento inicial de su pieza principal.'],
+ ['ro',180,'Audición 1: Su Obra Cumbre','Música (sin hablar)','Escuchamos un fragmento amplio de su pieza o canción más conocida.','Obra musical destacada de la compositora.'],
+ ['am',15,'Separador Biográfico','Técnico/a de sonido','Sonido corto para pasar a conocer su historia personal.','Acorde instrumental breve (15s).'],
+ ['li',240,'Vida, Época y Retos','Presentador/a + Narrador/a','Explicamos dónde nació, cómo aprendió música y qué dificultades superó en su época.','Música instrumental suave de fondo.'],
+ ['na',20,'Cuña del Ciclo Cultural','Voz grabada','Aviso breve del ciclo de monográficos del taller o biblioteca escolar.','Música suave de fondo (20s).'],
+ ['ve',180,'Entrevista Imaginaria / Experto','Entrevistador/a + Invitado/a','Charla con un alumno/a en el papel de la compositora (o con un profe de música) sobre cómo componía.','Sin música (diálogo claro).'],
+ ['ro',180,'Audición 2: Una Joya Oculta','Presentador/a + Música','Breve presentación de una obra menos conocida o una versión actual y audición de la pieza.','Segunda pieza musical seleccionada.'],
+ ['am',10,'Ráfaga Recta Final','Técnico/a de sonido','Sonido corto para anunciar la última parte del monográfico.','Melodía breve (10s).'],
+ ['li',135,'Su Legado Hoy','Presentador/a + Colaborador/a','Por qué sigue siendo importante su música hoy y qué artistas actuales se inspiran en ella.','Música suave de transición.'],
+ ['az',150,'Despedida y Pieza Final','Presentador/a + Música','Despedida y créditos (01:00) dejando sonar una última pieza musical hasta el cierre (01:30).','Pieza musical final bajando al terminar.']],
+ c:'Cronometrar antes cuánto dura cada fragmento musical para que las audiciones no se coman el tiempo de explicación.'}
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('ses1_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ses1_'+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','gl'); if(!['gl','es'].includes(lang)) lang='gl';
+const T=(gl,es)=>lang==='gl'?gl:es, TT=p=>Array.isArray(p)?T(...p):p;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ms=s=>{s=Math.round(s);const a=Math.abs(s);return Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+const mm=s=>{s=Math.round(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+/* ================= PLAN ================= */
+const BL=[
+ {id:'intro',ic:'👋',c:'#a46bff',d:10,tut:'podcast',sh:['Intro','Intro'],
+  t:['Benvida e que é un podcast','Bienvenida y qué es un podcast'],
+  goal:['Crear grupo, saber que imos facer e para que, e acordar as normas do estudio.','Crear grupo, saber qué vamos a hacer y para qué, y acordar las normas del estudio.'],
+  say:['«Benvidas e benvidos ao estudio. Hoxe imos facer radio… sen antena. Un podcast é un programa de audio que se escoita cando queres. E o máis importante: faise en equipo. Ao final da tarde teremos gravado o comezo do voso primeiro programa.»','«Bienvenidas y bienvenidos al estudio. Hoy vamos a hacer radio… sin antena. Un podcast es un programa de audio que se escucha cuando quieres. Y lo más importante: se hace en equipo. Al final de la tarde tendremos grabado el comienzo de vuestro primer programa.»'],
+  steps:[
+   [['Ronda de presentación: nome + unha voz que che guste (radio, podcast, youtuber, cantante…). Sen micro, en círculo.','Ronda de presentación: nombre + una voz que te guste (radio, podcast, youtuber, cantante…). Sin micro, en círculo.'],3],
+   [['Que é un podcast: radio vs podcast, partes dun episodio (sintonía, presentación, contido, peche) e o proceso: escaleta → contidos → gravación.','Qué es un podcast: radio vs podcast, partes de un episodio (sintonía, presentación, contenido, cierre) y el proceso: escaleta → contenidos → grabación.'],3],
+   [['Obxectivos: amosar as 8 tarxetas de obxectivos. Pregunta: «Cal vos parece máis difícil?»','Objetivos: mostrar las 8 tarjetas de objetivos. Pregunta: «¿Cuál os parece más difícil?»'],2],
+   [['Normas do estudio (5). Acordámolas xuntos.','Normas del estudio (5). Las acordamos juntos.'],1],
+   [['Facer grupos de 3-4. Cada grupo colle un monte de tarxetas e un rotulador.','Hacer grupos de 3-4. Cada grupo coge un montón de tarjetas y un rotulador.'],1]
+  ],
+  tips:[['Se vai xusto: na ronda, só o nome.','Si va justo: en la ronda, solo el nombre.']],
+  keys:[['Que é un podcast?','¿Qué es un podcast?'],['Para que estamos aquí','Para qué estamos aquí'],['Normas: quendas e escoita','Normas: turnos y escucha'],['Grupos de 3-4','Grupos de 3-4']],
+  mat:[['Proxector co titorial','Proyector con el tutorial'],['Tarxetas de obxectivos (ou esta web)','Tarjetas de objetivos (o esta web)']]},
+ {id:'esc',ic:'🃏',c:'#3d8bff',d:20,tut:'escaleta',sh:['Escaleta','Escaleta'],
+  t:['O xogo da escaleta','El juego de la escaleta'],
+  goal:['Planificar en equipo un programa de 20 minutos coas tarxetas de cores: que pasa, en que orde, canto dura e quen fala.','Planificar en equipo un programa de 20 minutos con las tarjetas de colores: qué pasa, en qué orden, cuánto dura y quién habla.'],
+  say:['«Ningún programa se improvisa enteiro: todos teñen un mapa. Ese mapa chámase escaleta. E hoxe imos construílo… con cartas.»','«Ningún programa se improvisa entero: todos tienen un mapa. Ese mapa se llama escaleta. Y hoy vamos a construirlo… con cartas.»'],
+  steps:[
+   [['Código de cores: proxectar a lenda e ensinar unha tarxeta de cada cor (anverso e reverso).','Código de colores: proyectar la leyenda y enseñar una tarjeta de cada color (anverso y reverso).'],2],
+   [['Analizar un modelo: cada grupo recibe un modelo impreso distinto. Preguntas: con que cor empeza e remata? Onde van as amarelas? Cal é o bloque máis longo? Que tipo de programa é?','Analizar un modelo: cada grupo recibe un modelo impreso distinto. Preguntas: ¿con qué color empieza y termina? ¿Dónde van las amarillas? ¿Cuál es el bloque más largo? ¿Qué tipo de programa es?'],4],
+   [['Construír: tema e nome do programa → escoller tarxetas → poñelas en fila na mesa → escribir a duración no reverso. Total: 20:00.','Construir: tema y nombre del programa → elegir tarjetas → ponerlas en fila en la mesa → escribir la duración en el reverso. Total: 20:00.'],8],
+   [['Carta reto: sácase un reto ao chou (pestana Xogo) e cada grupo adapta a súa fila.','Carta reto: se saca un reto al azar (pestaña Juego) y cada grupo adapta su fila.'],1],
+   [['Voces e roles: escribir quen fala en cada tarxeta e repartir presentación, técnica, guion e produción.','Voces y roles: escribir quién habla en cada tarjeta y repartir presentación, técnica, guion y producción.'],2],
+   [['Posta en común: cada grupo amosa a súa fila en 30 s; o resto adiviña a que modelo se parece e fai unha pregunta.','Puesta en común: cada grupo muestra su fila en 30 s; el resto adivina a qué modelo se parece y hace una pregunta.'],3]
+  ],
+  tips:[['Se vai xusto: saltar a análise e construír co modelo á vista.','Si va justo: saltar el análisis y construir con el modelo a la vista.'],['Se sobra tempo: segunda carta reto.','Si sobra tiempo: segunda carta reto.'],['Usa o comprobador (pestana Xogo) para revisar as filas dos grupos.','Usa el comprobador (pestaña Juego) para revisar las filas de los grupos.']],
+  keys:[['Empeza e remata en AZUL','Empieza y termina en AZUL'],['Amarelas entre seccións','Amarillas entre secciones'],['Duración no reverso · total 20:00','Duración en el reverso · total 20:00'],['Quen fala en cada tarxeta','Quién habla en cada tarjeta']],
+  mat:[['Kit de tarxetas (un monte por grupo)','Kit de tarjetas (un montón por grupo)'],['Modelos de escaleta impresos','Modelos de escaleta impresos'],['Rotuladores borrables + panos','Rotuladores borrables + trapos'],['Cronómetro','Cronómetro']]},
+ {id:'loc',ic:'🗣️',c:'#33d17a',d:25,tut:'contido',sh:['Locución','Locución'],
+  t:['Locución e contido','Locución y contenido'],
+  goal:['Perder o medo ao micro, falar claro, escoitar de verdade e preparar a apertura do programa.','Perder el miedo al micro, hablar claro, escuchar de verdad y preparar la apertura del programa.'],
+  say:['«Xa sabemos QUE imos contar. Agora traballamos o COMO. A voz é o noso instrumento: hai que quentala, afinala e darlle intención.»','«Ya sabemos QUÉ vamos a contar. Ahora trabajamos el CÓMO. La voz es nuestro instrumento: hay que calentarla, afinarla y darle intención.»'],
+  steps:[
+   [['Quentamento en círculo: respiración (inspirar en 4, botar en «sss» en 8, tres veces), beizos («brrr»), lingua, vocais esaxeradas e trabalinguas.','Calentamiento en círculo: respiración (inspirar en 4, soltar en «sss» en 8, tres veces), labios («brrr»), lengua, vocales exageradas y trabalenguas.'],5],
+   [['Para os ollos ou para o oído: ler en voz alta as dúas versións da noticia (↓). Cal se entende mellor? Que cambiou?','Para los ojos o para el oído: leer en voz alta las dos versiones de la noticia (↓). ¿Cuál se entiende mejor? ¿Qué ha cambiado?'],5],
+   [['Conta en 1 minuto, por parellas: «o obxecto máis raro da miña casa». A outra persoa resume en 20 s o que escoitou. Cambio.','Cuenta en 1 minuto, por parejas: «el objeto más raro de mi casa». La otra persona resume en 20 s lo que ha escuchado. Cambio.'],6],
+   [['Intención: a mesma frase con intencións distintas (↓). Cada persoa saca unha e o resto adiviña.','Intención: la misma frase con intenciones distintas (↓). Cada persona saca una y el resto adivina.'],4],
+   [['Preparar a apertura: cada grupo escribe no reverso da súa tarxeta AZUL os puntos clave do saúdo. Quen presenta ensaia 2 veces en voz alta e o grupo dálle un consello.','Preparar la apertura: cada grupo escribe en el reverso de su tarjeta AZUL los puntos clave del saludo. Quien presenta ensaya 2 veces en voz alta y el grupo le da un consejo.'],5]
+  ],
+  extra:'loc',
+  tips:[['Se vai xusto: quitar a intención (paso 4).','Si va justo: quitar la intención (paso 4).'],['Consellos para a voz: sorrí ao falar (óese), fala a unha persoa, fai pausas, non leas pegado ao papel.','Consejos para la voz: sonríe al hablar (se oye), habla a una persona, haz pausas, no leas pegado al papel.']],
+  keys:[['Respirar e quentar','Respirar y calentar'],['Frases curtas, unha idea por frase','Frases cortas, una idea por frase'],['Escoitar para resumir','Escuchar para resumir'],['Preparar a tarxeta AZUL','Preparar la tarjeta AZUL']],
+  mat:[['Noticia nas dúas versións (proxectada)','Noticia en las dos versiones (proyectada)'],['Auga','Agua']]},
+ {id:'tec',ic:'🎛️',c:'#ff9a3a',d:25,tut:'mesa',sh:['Técnica','Técnica'],
+  t:['Parte técnica: a mesa','Parte técnica: la mesa'],
+  goal:['Coñecer o básico da RØDECaster Pro II e gravar a apertura de cada grupo seguindo a súa escaleta.','Conocer lo básico de la RØDECaster Pro II y grabar la apertura de cada grupo siguiendo su escaleta.'],
+  say:['«A mesa parece unha nave espacial, pero hoxe só imos usar cinco cousas: micro, ganancia, fader, pads e REC.»','«La mesa parece una nave espacial, pero hoy solo vamos a usar cinco cosas: micro, ganancia, fader, pads y REC.»'],
+  steps:[
+   [['Demostración: conectar o micro, escoller o preset, axustar a ganancia (picos entre −6 e −3), fader na liña grosa, cascos, pads e REC (toque = gravar/pausa · manter = parar).','Demostración: conectar el micro, elegir el preset, ajustar la ganancia (picos entre −6 y −3), fader en la línea gruesa, cascos, pads y REC (toque = grabar/pausa · mantener = parar).'],8],
+   [['Uso do micro: catro dedos de distancia, falar de fronte, non tocar nada.','Uso del micro: cuatro dedos de distancia, hablar de frente, no tocar nada.'],2],
+   [['Gravación por grupos (3 min cada un): sintonía (pad 1) → APERTURA (tarxeta azul) → ráfaga (pad 2) → 1 minuto do primeiro bloque. Técnica na mesa; produción co cronómetro.','Grabación por grupos (3 min cada uno): sintonía (pad 1) → APERTURA (tarjeta azul) → ráfaga (pad 2) → 1 minuto del primer bloque. Técnica en la mesa; producción con el cronómetro.'],12],
+   [['Mentres grava un grupo, o resto escoita en silencio e anota unha cousa boa e unha a mellorar.','Mientras graba un grupo, el resto escucha en silencio y anota una cosa buena y una a mejorar.'],3]
+  ],
+  tips:[['Prepara os pads antes: 1 sintonía · 2 ráfaga · 3 timbre · 4 aplausos.','Prepara los pads antes: 1 sintonía · 2 ráfaga · 3 timbre · 4 aplausos.'],['Se vai xusto: só sintonía + apertura (1 min por grupo).','Si va justo: solo sintonía + apertura (1 min por grupo).']],
+  keys:[['Ganancia: picos entre −6 e −3','Ganancia: picos entre −6 y −3'],['Fader na liña grosa','Fader en la línea gruesa'],['REC: toque = gravar · manter = parar','REC: toque = grabar · mantener = parar'],['Silencio cando REC está vermello','Silencio cuando REC está rojo']],
+  mat:[['RØDECaster Pro II + fonte','RØDECaster Pro II + fuente'],['Micros + cables XLR','Micros + cables XLR'],['Cascos','Cascos'],['Tarxeta microSD','Tarjeta microSD'],['Pads cargados (sintonía, ráfaga, timbre)','Pads cargados (sintonía, ráfaga, timbre)']]},
+ {id:'peche',ic:'🎧',c:'#ff6bc8',d:10,tut:'archivos',sh:['Peche','Cierre'],
+  t:['Escoita e peche','Escucha y cierre'],
+  goal:['Escoitarnos, valorar o proceso colectivo e saber que vén despois.','Escucharnos, valorar el proceso colectivo y saber qué viene después.'],
+  say:['«Escoitémonos. Non buscamos a perfección: buscamos o que aprendemos xuntos.»','«Escuchémonos. No buscamos la perfección: buscamos lo que hemos aprendido juntos.»'],
+  steps:[
+   [['Escoitar 1 minuto de cada gravación polos altofalantes.','Escuchar 1 minuto de cada grabación por los altavoces.'],5],
+   [['Ronda: «Aprendín…» e «Mellorariamos…» (do grupo, non de persoas). Man alzada: que obxectivo traballamos máis?','Ronda: «He aprendido…» y «Mejoraríamos…» (del grupo, no de personas). Mano alzada: ¿qué objetivo hemos trabajado más?'],4],
+   [['Próxima sesión: gravar o programa completo seguindo a escaleta. Facede unha foto da vosa fila de tarxetas!','Próxima sesión: grabar el programa completo siguiendo la escaleta. ¡Haced una foto de vuestra fila de tarjetas!'],1]
+  ],
+  tips:[['Recolle as tarxetas por cores para a próxima vez.','Recoge las tarjetas por colores para la próxima vez.']],
+  keys:[['Escoitamos as gravacións','Escuchamos las grabaciones'],['Aprendín… / Mellorariamos…','He aprendido… / Mejoraríamos…'],['📸 Foto da fila de tarxetas','📸 Foto de la fila de tarjetas']],
+  mat:[['Altofalantes conectados','Altavoces conectados']]}
+];
+const EXTRA={loc:()=>`
+ <h4>${T('Trabalinguas','Trabalenguas')}</h4>
+ <div class="txt">${T('«Pedro Pérez Pita, pintor portugués, pinta paisaxes por pouco prezo para poder partir para París.»<br>«Tres tristes tigres tragaban trigo nun trigal.»','«Pedro Pérez Pita, pintor portugués, pinta paisajes por poco precio para poder partir para París.»<br>«Tres tristes tigres tragaban trigo en un trigal.»')}</div>
+ <h4>${T('Noticia: para os ollos','Noticia: para los ojos')}</h4>
+ <div class="txt">${T('A Escola de Música do Barrio, que este curso conta cun número de alumnado superior ao de anos anteriores, celebrará o vindeiro venres, día 19, ás 19:30 horas, no seu auditorio, situado na planta baixa do edificio principal, un concerto de Nadal no que participarán as agrupacións de coro, orquestra e banda, con entrada libre ata completar a capacidade.','La Escuela de Música del Barrio, que este curso cuenta con un número de alumnado superior al de años anteriores, celebrará el próximo viernes, día 19, a las 19:30 horas, en su auditorio, situado en la planta baja del edificio principal, un concierto de Navidad en el que participarán las agrupaciones de coro, orquesta y banda, con entrada libre hasta completar el aforo.')}</div>
+ <h4>${T('Noticia: para o oído','Noticia: para el oído')}</h4>
+ <div class="txt">${T('Atención, que hai concerto! Este venres, ás sete e media da tarde, a Escola de Música do Barrio celebra o Nadal. No auditorio. Con coro, orquestra e banda. E a entrada é libre. Así que xa sabes: este venres, ás sete e media, música de Nadal!','¡Atención, que hay concierto! Este viernes, a las siete y media de la tarde, la Escuela de Música del Barrio celebra la Navidad. En el auditorio. Con coro, orquesta y banda. Y la entrada es libre. Así que ya sabes: este viernes, a las siete y media, ¡música de Navidad!')}</div>
+ <h4>${T('Intención','Intención')}</h4>
+ <div class="txt"><b>${T('FRASE','FRASE')}</b>${T('«Hoxe chegou ao centro algo que ninguén esperaba.»','«Hoy ha llegado al centro algo que nadie esperaba.»')}</div>
+ <div class="row"><button class="btn sm" id="intBtn">🎲 ${T('Sortear intención','Sortear intención')}</button><b id="intOut" style="font-size:18px"></b></div>`};
+const INT=[['📰 Noticia seria','📰 Noticia seria'],['🕵️ Misterio','🕵️ Misterio'],['🎉 Alegría','🎉 Alegría'],['📢 Anuncio publicitario','📢 Anuncio publicitario'],['⚽ Retransmisión deportiva','⚽ Retransmisión deportiva'],['🧸 Conto infantil','🧸 Cuento infantil'],['😴 Moito sono','😴 Mucho sueño'],['🤫 Segredo','🤫 Secreto']];
+const D0=BL.map(b=>b.d);
+let durs=store.get('durs2',D0.slice()); if(durs.length!==BL.length) durs=D0.slice();
+
+const OBJ=[
+ ['🗣️',['Mellorar a locución','Mejorar la locución'],['Respirar, vocalizar, dar intención e ritmo. Perder o medo ao micro.','Respirar, vocalizar, dar intención y ritmo. Perder el miedo al micro.']],
+ ['📖',['Contar historias','Contar historias'],['Ordenar ideas, enganchar, escribir para o oído.','Ordenar ideas, enganchar, escribir para el oído.']],
+ ['🧩',['Procesos colectivos','Procesos colectivos'],['Un podcast é unha cadea: idea, escaleta, voz, técnica. Todas as pezas contan.','Un podcast es una cadena: idea, escaleta, voz, técnica. Todas las piezas cuentan.']],
+ ['🤝',['Traballo en equipo','Trabajo en equipo'],['Repartir roles, decidir xuntos, apoiar a quen está ao micro.','Repartir roles, decidir juntos, apoyar a quien está al micro.']],
+ ['✋',['Respectar a quenda','Respetar el turno'],['Falar cando toca, non pisar a outra persoa, dar paso.','Hablar cuando toca, no pisar a la otra persona, dar paso.']],
+ ['👂',['Escoita activa','Escucha activa'],['Escoitar para entender e responder, non só para esperar a falar.','Escuchar para entender y responder, no solo para esperar a hablar.']],
+ ['⏱️',['Xestión do tempo','Gestión del tiempo'],['Axustarse a unha duración e a unha estrutura.','Ajustarse a una duración y a una estructura.']],
+ ['🎛️',['Competencia técnica','Competencia técnica'],['Gravar con calidade: micro, ganancia, cascos, mesa.','Grabar con calidad: micro, ganancia, cascos, mesa.']]
+];
+const RULES=[
+ ['🔴',['Cando o REC está vermello, silencio total.','Cuando el REC está rojo, silencio total.']],
+ ['✋',['Unha voz cada vez: pedir a quenda con xestos.','Una voz cada vez: pedir el turno con gestos.']],
+ ['🎤',['O micro non se toca nin se golpea; a mesa só a toca quen fai de técnica.','El micro no se toca ni se golpea; la mesa solo la toca quien hace de técnica.']],
+ ['📵',['Móbiles en silencio e lonxe da mesa.','Móviles en silencio y lejos de la mesa.']],
+ ['💛',['Escoitamos con respecto: as críticas, ao traballo, non ás persoas.','Escuchamos con respeto: las críticas, al trabajo, no a las personas.']]
+];
+
+const startMin=()=>{const[h,m]=($('#start').value||'18:00').split(':').map(Number);return h*60+m};
+const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0')};
+const total=()=>durs.reduce((a,b)=>a+b,0);
+const blockStart=i=>startMin()+durs.slice(0,i).reduce((a,b)=>a+b,0);
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
+let sel=-1;
+
+function ticks(el,S,pts,fmt){const show=[];pts.forEach(x=>{if(!show.length||(x-show[show.length-1])/S>0.12)show.push(x)});if(show.length>1&&(S-show[show.length-1])/S<0.12)show.pop();show.push(S);$(el).innerHTML=show.map(x=>`<span style="left:${x/S*100}%">${fmt(x)}</span>`).join('')}
+function renderHead(){$('#endTxt').innerHTML=`🏁 ${T('Remata','Termina')} <b style="font-family:var(--mono)">${hm(startMin()+total())}</b> · ${total()} min`;$('#tutLink').href=TUT}
+function renderNow(){
+  const n=nowMin(), s=startMin(), e=s+total(); let h;
+  if(n<s){const left=Math.round(s-n);h=`⏳ ${T('Comeza en','Empieza en')} <b>${left>=60?Math.floor(left/60)+' h '+(left%60)+' min':left+' min'}</b>`}
+  else if(n>=e) h=`✅ ${T('Sesión rematada','Sesión terminada')}`;
+  else {const i=BL.findIndex((b,k)=>n<blockStart(k)+durs[k]);h=`🔴 ${T('Agora','Ahora')}: <b>${BL[i].ic} ${TT(BL[i].t)}</b> · ${T('quedan','quedan')} ${Math.ceil(blockStart(i)+durs[i]-n)} min`}
+  $('#nowBox').innerHTML=h; renderPlanTL();
+}
+function planTL(id,cur,withNow){
+  const S=total(), s=startMin(); let acc=0,h='';
+  BL.forEach((b,i)=>{const w=durs[i]/S*100,l=acc/S*100;acc+=durs[i];
+    h+=`<div class="sg${cur===i?' sel':''}" data-i="${i}" style="left:${l}%;width:${w}%;background:${b.c}"><span class="ic">${b.ic}</span>${w>10?`<span>${TT(b.sh)}</span>`:''}</div>`});
+  if(withNow){const n=nowMin();if(n>=s&&n<=s+S)h+=`<div class="cr" style="left:${(n-s)/S*100}%"></div>`}
+  $(id).innerHTML=h;
+}
+function renderPlanTL(){
+  planTL('#tl',sel,true);
+  $$('#tl .sg').forEach(g=>g.onclick=()=>{sel=+g.dataset.i;renderBlocks();renderPlanTL();const el=$$('.blk')[sel];el&&el.scrollIntoView({behavior:'smooth',block:'start'})});
+  const pts=[];let a=0;BL.forEach((b,i)=>{pts.push(a);a+=durs[i]});ticks('#tls',total(),pts,x=>hm(startMin()+x));
+}
+function renderBlocks(){
+  $('#tot').textContent=`Σ ${total()} min`+(total()!==90?` (${total()>90?'+':''}${total()-90})`:' ✓');
+  $('#blocks').innerHTML=BL.map((b,i)=>{
+    let acc=blockStart(i);
+    return `<div class="blk${sel===i?' open':''}" style="border-left-color:${b.c}">
+   <div class="hd" data-i="${i}"><div class="ic">${b.ic}</div><div><div class="h">${hm(blockStart(i))} – ${hm(blockStart(i)+durs[i])}</div><div class="t">${TT(b.t)}</div></div>
+   <div class="du"><button data-m="${i}">−</button>${durs[i]}'<button data-p="${i}">+</button></div></div>
+   <div class="bd"><h4>${T('Obxectivo','Objetivo')}</h4><div>${TT(b.goal)}</div>
+   <h4>${T('Para abrir (que dicir)','Para abrir (qué decir)')}</h4><div class="say">${TT(b.say)}</div>
+   <h4>${T('Dinámica','Dinámica')}</h4><ol>${b.steps.map(s=>{const st=acc;acc+=s[1];return `<li><span class="m">${hm(st)} · ${s[1]}'</span> ${TT(s[0])}</li>`}).join('')}</ol>
+   ${b.extra?EXTRA[b.extra]():''}
+   <h4>${T('Consellos','Consejos')}</h4>${b.tips.map(t=>`<div class="tip">💡 ${TT(t)}</div>`).join('')}
+   <h4>${T('Material','Material')}</h4><div class="chips">${b.mat.map(m=>`<span class="chip">${TT(m)}</span>`).join('')}</div>
+   <p style="margin:12px 0 0" class="row">${b.id==='esc'?`<a class="btn sm" href="#xogo" style="text-decoration:none">🃏 ${T('Ir ao xogo','Ir al juego')}</a>`:''}<a class="btn sm" href="${TUT}#${b.tut}" style="text-decoration:none">📘 ${T('Titorial','Tutorial')}</a></p></div></div>`}).join('');
+  $$('.blk .hd').forEach(h=>h.onclick=e=>{if(e.target.closest('button'))return;const i=+h.dataset.i;sel=sel===i?-1:i;renderBlocks();renderPlanTL()});
+  $$('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;durs[i]=Math.max(5,durs[i]-5);saveD()});
+  $$('[data-p]').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;durs[i]=Math.min(60,durs[i]+5);saveD()});
+  const ib=$('#intBtn'); if(ib) ib.onclick=()=>{$('#intOut').textContent=TT(INT[Math.floor(Math.random()*INT.length)])};
+}
+function saveD(){store.set('durs2',durs);renderAll()}
+$('#reset').onclick=()=>{durs=D0.slice();saveD()};
+$('#start').value=store.get('start','18:00');
+$('#start').onchange=()=>{const m=$('#start').value.trim().match(/^(\d{1,2})[:.h]?(\d{2})?$/);let v='18:00';if(m){v=String(Math.min(23,+m[1])).padStart(2,'0')+':'+String(Math.min(59,+(m[2]||0))).padStart(2,'0')}$('#start').value=v;store.set('start',v);renderAll()};
+let openObj=-1;
+function renderObjs(){
+  $('#objs').innerHTML=OBJ.map((o,i)=>`<button class="obj${openObj===i?' open':''}" data-i="${i}"><div class="ic">${o[0]}</div><b>${TT(o[1])}</b><span>${TT(o[2])}</span></button>`).join('');
+  $$('.obj').forEach(b=>b.onclick=()=>{openObj=openObj===+b.dataset.i?-1:+b.dataset.i;renderObjs()});
+  $('#rules').innerHTML=RULES.map(r=>`<div style="display:flex;gap:10px;padding:5px 0"><span style="font-size:20px">${r[0]}</span><span>${TT(r[1])}</span></div>`).join('');
+}
+let chk=store.get('chk2',{});
+function renderMat(){
+  const all=[];BL.forEach(b=>b.mat.forEach(m=>all.push(m)));
+  all.push(['Probar son e gravación antes de que chegue o alumnado','Probar sonido y grabación antes de que llegue el alumnado']);
+  $('#mat').innerHTML=all.map((m,i)=>`<label><input type="checkbox" data-k="${i}" ${chk[i]?'checked':''}><span>${TT(m)}</span></label>`).join('');
+  $$('#mat input').forEach(c=>c.onchange=()=>{chk[c.dataset.k]=c.checked;store.set('chk2',chk)});
+}
+
+/* ================= XOGO ================= */
+const PH=BL[1].steps;
+function renderXogo(){
+  $('#leg').innerHTML=CK.map(k=>`<div><i style="background:${COL[k].h}"></i><span><b>${TT(COL[k].n)}</b><small>${TT(COL[k].k)}</small></span></div>`).join('');
+  let a=0;
+  $('#phases').innerHTML=PH.map((p,i)=>{const s=a;a+=p[1];return `<div class="ph"><div class="n">${i+1}</div><div>${TT(p[0])}</div><div class="m">${p[1]}'</div></div>`}).join('');
+  $('#rulesG').innerHTML=`<b>✅ ${T('Obrigatorias','Obligatorias')}</b><ul>
+   <li>${T('Empeza e remata cunha tarxeta <b>AZUL</b> (apertura e peche).','Empieza y termina con una tarjeta <b>AZUL</b> (apertura y cierre).')}</li>
+   <li>${T('O total suma <b>20:00</b> exactos.','El total suma <b>20:00</b> exactos.')}</li>
+   <li>${T('Polo menos <b>4 cores</b> distintas.','Al menos <b>4 colores</b> distintos.')}</li>
+   <li>${T('Ningún bloque dura máis de <b>7 minutos</b>.','Ningún bloque dura más de <b>7 minutos</b>.')}</li></ul>
+   <b>💡 ${T('Recomendacións','Recomendaciones')}</b><ul>
+   <li>${T('Unha <b>amarela</b> ou <b>laranxa</b> entre dous bloques longos (máis de 2:30).','Una <b>amarilla</b> o <b>naranja</b> entre dos bloques largos (más de 2:30).')}</li>
+   <li>${T('Amarelas curtas: 8-20 s. Cuñas laranxas: 15-60 s.','Amarillas cortas: 8-20 s. Cuñas naranjas: 15-60 s.')}</li>
+   <li>${T('A <b>branca</b> é comodín: inventades a sección.','La <b>blanca</b> es comodín: inventáis la sección.')}</li>
+   <li>${T('Cada tarxeta, coa duración e quen fala escrito no reverso.','Cada tarjeta, con la duración y quién habla escrito en el reverso.')}</li></ul>`;
+  renderReto(); renderComp();
+}
+const RETOS=[
+ ['Inclúe unha entrevista (VERDE).','Incluye una entrevista (VERDE).'],
+ ['Prohibidas as cuñas (LARANXA).','Prohibidas las cuñas (NARANJA).'],
+ ['Usa polo menos unha tarxeta BRANCA: inventade unha sección.','Usa al menos una tarjeta BLANCA: inventad una sección.'],
+ ['Ten que haber un concurso ou xogo (ROSA).','Tiene que haber un concurso o juego (ROSA).'],
+ ['Engade participación do público (TURQUESA).','Añade participación del público (TURQUESA).'],
+ ['Ningún bloque pode durar máis de 4 minutos.','Ningún bloque puede durar más de 4 minutos.'],
+ ['Abre coa «Pregunta Misteriosa o Escena».','Abre con la «Pregunta Misteriosa o Escena».'],
+ ['Mete unha audición musical de polo menos 2 minutos.','Mete una audición musical de al menos 2 minutos.'],
+ ['Usa como mínimo 3 tarxetas AMARELAS.','Usa como mínimo 3 tarjetas AMARILLAS.'],
+ ['Remata con «Reto Final y Canción».','Termina con «Reto Final y Canción».'],
+ ['O bloque máis longo ten que ser LILA.','El bloque más largo tiene que ser LILA.'],
+ ['Cambiade unha tarxeta co grupo da dereita.','Cambiad una tarjeta con el grupo de la derecha.']
+];
+let reto=store.get('reto',-1);
+function renderReto(){$('#reto').textContent=reto<0?T('🃏 ?','🃏 ?'):TT(RETOS[reto])}
+$('#retoBtn').onclick=()=>{let r;do{r=Math.floor(Math.random()*RETOS.length)}while(r===reto&&RETOS.length>1);reto=r;store.set('reto',r);renderReto();beep(700,.12)};
+
+/* comprobador */
+let comp=store.get('comp',null)||{g:0,groups:[0,1,2,3].map(i=>({name:'',rows:[]}))};
+const saveC=()=>store.set('comp',comp);
+const G=()=>comp.groups[comp.g];
+const parseD=v=>{v=String(v).trim();if(v.includes(':')){const[a,b]=v.split(':');return (+a||0)*60+(+b||0)}return Math.round(+v||0)};
+const DEF={az:90,am:10,na:20,ve:300,tu:180,li:240,ro:180,bl:120};
+function checks(rows){
+  const tot=rows.reduce((a,r)=>a+r.d,0), out=[];
+  const ok=(c,t)=>out.push(`<li>${c?'✅':'❌'} ${t}</li>`), tip=t=>out.push(`<li>💡 ${t}</li>`);
+  if(!rows.length) return '';
+  ok(rows[0].c==='az'&&rows[rows.length-1].c==='az',T('Empeza e remata en azul','Empieza y termina en azul'));
+  ok(tot===1200,T('Total 20:00','Total 20:00')+(tot!==1200?` (${tot>1200?T('sobran ','sobran ')+ms(tot-1200):T('faltan ','faltan ')+ms(1200-tot)})`:''));
+  const nc=new Set(rows.map(r=>r.c)).size; ok(nc>=4,T(`${nc} cores (mínimo 4)`,`${nc} colores (mínimo 4)`));
+  const big=rows.filter(r=>r.d>420); ok(!big.length,T('Ningún bloque de máis de 7:00','Ningún bloque de más de 7:00'));
+  rows.forEach((r,i)=>{const n=rows[i+1];if(n&&r.d>150&&n.d>150)tip(T(`Entre «${esc(r.n||TT(COL[r.c].n))}» e «${esc(n.n||TT(COL[n.c].n))}» iría ben unha amarela ou laranxa.`,`Entre «${esc(r.n||TT(COL[r.c].n))}» y «${esc(n.n||TT(COL[n.c].n))}» iría bien una amarilla o naranja.`))});
+  rows.forEach(r=>{if(r.c==='am'&&(r.d<5||r.d>20))tip(T(`A amarela «${esc(r.n||'')}» dura ${ms(r.d)}: mellor 8-20 s.`,`La amarilla «${esc(r.n||'')}» dura ${ms(r.d)}: mejor 8-20 s.`))});
+  return out.join('');
+}
+function compTL(rows,el,ticksEl){
+  const tot=rows.reduce((a,r)=>a+r.d,0), S=Math.max(tot,1200); let a=0,h='';
+  rows.forEach((r,i)=>{const w=r.d/S*100,l=a/S*100;a+=r.d;h+=`<div class="sg" style="left:${l}%;width:${w}%;background:${COL[r.c].h}" title="${esc(r.n)} · ${ms(r.d)}">${w>9?`<span>${esc(r.n||'')}</span>`:''}</div>`});
+  if(tot!==S||tot<1200) h+=`<div class="cr" style="left:${Math.min(100,1200/S*100)}%;background:#fff;box-shadow:none;width:2px;opacity:.7"></div>`;
+  $(el).innerHTML=h;
+  if(ticksEl){const pts=[];for(let x=0;x<S;x+=300)pts.push(x);ticks(ticksEl,S,pts,x=>Math.round(x/60)+"'")}
+}
+function renderComp(){
+  $('#gtabs').innerHTML=comp.groups.map((g,i)=>`<button class="${i===comp.g?'on':''}" data-g="${i}">${T('Grupo','Grupo')} ${'ABCD'[i]}</button>`).join('');
+  $$('#gtabs button').forEach(b=>b.onclick=()=>{comp.g=+b.dataset.g;saveC();renderComp()});
+  $('#gname').value=G().name; $('#gname').placeholder=T('Nome do programa','Nombre del programa');
+  $('#gname').oninput=()=>{G().name=$('#gname').value;saveC()};
+  const rows=G().rows, tot=rows.reduce((a,r)=>a+r.d,0);
+  $('#ctot').textContent=mm(tot)+' / 20:00'; $('#ctot').style.color=tot===1200?'var(--green)':tot>1200?'var(--red)':'var(--txt)';
+  compTL(rows,'#ctl','#ctls');
+  $('#cchecks').innerHTML=checks(rows)||`<li style="color:var(--mut)">${T('Engade tarxetas coa paleta ou carga un modelo.','Añade tarjetas con la paleta o carga un modelo.')}</li>`;
+  $('#crows').innerHTML=rows.map((r,i)=>`<div class="crow"><div class="sw" style="background:${COL[r.c].h}"></div><input data-i="${i}" data-k="n" value="${esc(r.n)}" placeholder="${TT(COL[r.c].k)}"><input class="d" data-i="${i}" data-k="d" value="${ms(r.d)}" inputmode="numeric"><div class="a"><button data-mv="${i}" data-dd="-1">↑</button><button data-mv="${i}" data-dd="1">↓</button><button data-del="${i}">✕</button></div></div>`).join('');
+  $$('#crows input[data-k="n"]').forEach(e=>e.oninput=()=>{rows[+e.dataset.i].n=e.value;saveC()});
+  $$('#crows input[data-k="d"]').forEach(e=>e.onchange=()=>{rows[+e.dataset.i].d=Math.max(0,parseD(e.value));saveC();renderComp()});
+  $$('[data-mv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.mv,j=i+ +b.dataset.dd;if(j<0||j>=rows.length)return;[rows[i],rows[j]]=[rows[j],rows[i]];saveC();renderComp()});
+  $$('[data-del]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.del,1);saveC();renderComp()});
+  $('#palette').innerHTML=CK.map(k=>`<button data-add="${k}" style="background:${COL[k].h}">${TT(COL[k].n)}</button>`).join('');
+  $$('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;rows.push({c:k,n:'',d:DEF[k]});saveC();renderComp()});
+}
+$('#cclr').onclick=()=>{G().rows=[];saveC();renderComp()};
+
+/* ================= MODELOS ================= */
+let mSel=store.get('msel',0);
+function renderModels(){
+  $('#mchips').innerHTML=MODELS.map((m,i)=>`<button class="${i===mSel?'on':''}" data-i="${i}"><small>${m.n}</small>${esc(m.tipo.charAt(0)+m.tipo.slice(1).toLowerCase())}</button>`).join('');
+  $$('#mchips button').forEach(b=>b.onclick=()=>{mSel=+b.dataset.i;store.set('msel',mSel);renderModels()});
+  const m=MODELS[mSel]; let a=0;
+  const rows=m.r.map(r=>({c:r[0],d:r[1],n:r[2]}));
+  $('#model').innerHTML=`<div class="card">
+   <div class="kick">${T('Escaleta','Escaleta')} ${m.n} · ${esc(m.tipo)} · ${esc(m.ritmo)}</div>
+   <h3 style="margin:4px 0">${esc(m.t)}</h3><p class="lead">${esc(m.d)}</p>
+   <div class="tl" id="mtl"></div><div class="tls" id="mtls"></div>
+   <div class="chips" style="margin-top:8px">${[...new Set(m.r.map(r=>r[0]))].map(k=>`<span class="chip" style="border-color:${COL[k].h}">● ${TT(COL[k].n)}</span>`).join('')}</div>
+   <div style="margin:12px -14px 0">${m.r.map(r=>{const s=a;a+=r[1];return `<div class="mrow" style="border-left-color:${COL[r[0]].h}"><div class="tm"><b>${mm(s)}</b>${ms(r[1])}</div><div><div class="s">${esc(r[2])} <span style="font:600 11px var(--mono);color:${COL[r[0]].h}">${TT(COL[r[0]].n).toUpperCase()}</span></div><div class="w">🎙️ ${esc(r[3])}</div><div class="c">${esc(r[4])}</div><div class="so">🎵 ${esc(r[5])}</div></div></div>`}).join('')}</div>
+   <div class="note" style="margin-top:12px">💡 ${esc(m.c)}</div>
+   <div class="row">${[0,1,2,3].map(g=>`<button class="btn sm" data-load="${g}">⤵ ${T('Cargar no comprobador','Cargar en el comprobador')} · ${'ABCD'[g]}</button>`).join('')}</div></div>`;
+  compTL(rows,'#mtl','#mtls');
+  $$('#mtl .sg').forEach((g,i)=>{g.innerHTML=m.r[i][1]>=120?`<span>${esc(m.r[i][2])}</span>`:''});
+  $$('[data-load]').forEach(b=>b.onclick=()=>{const g=+b.dataset.load;comp.g=g;comp.groups[g]={name:m.t,rows:m.r.map(r=>({c:r[0],d:r[1],n:r[2]}))};saveC();renderComp();location.hash='xogo'});
+}
+
+/* ================= TARXETAS ================= */
+let cf='all';
+function renderCards(){
+  $('#cfil').innerHTML=`<button data-f="all" class="${cf==='all'?'on':''}" style="background:var(--panel2);color:var(--txt)">${T('Todas','Todas')} (${CARDS.length})</button>`+CK.map(k=>`<button data-f="${k}" class="${cf===k?'on':''}" style="background:${COL[k].h};color:#111">${TT(COL[k].n)}</button>`).join('');
+  $$('#cfil button').forEach(b=>b.onclick=()=>{cf=b.dataset.f;renderCards()});
+  $('#cards').innerHTML=CARDS.filter(c=>cf==='all'||c[0]===cf).map(c=>`<button class="kc"><div class="in">
+   <div class="f" style="background:${COL[c[0]].h}"><small>${T('BLOQUE','BLOQUE')} ${TT(COL[c[0]].n).toUpperCase()}</small><em>${esc(c[1])}</em><b>${esc(c[2])}</b><span class="x">×${c[6]}</span></div>
+   <div class="b" style="border-top-color:${COL[c[0]].h}"><b>${esc(c[2])}</b><div>${esc(c[3])}</div><div class="v">🎙️ ${esc(c[4])} · 🎵 ${esc(c[5])}</div><div class="ln"><span>${T('DURACIÓN','DURACIÓN')}</span><span>${T('ANOTACIÓNS / VOCES','ANOTACIONES / VOCES')}</span></div></div></div></button>`).join('');
+  $$('.kc').forEach(k=>k.onclick=()=>k.classList.toggle('fl'));
+}
+
+/* ================= MODO SESIÓN / CRONÓMETRO ================= */
+let L={list:[],i:0,el:0,tot:0,run:false,iv:null};
+function sesList(){return BL.map((b,i)=>({t:b.ic+' '+TT(b.t),secs:durs[i]*60,c:b.c,keys:b.keys.map(TT),sh:b.ic}))}
+function phList(){return PH.map((p,i)=>({t:`${i+1}. `+TT(p[0]).split(':')[0],secs:p[1]*60,c:['#3d8bff','#a46bff','#33d17a','#ff6bc8','#ff9a3a','#2ec4c4'][i],keys:[TT(p[0])],sh:String(i+1)}))}
+function liveTL(){const list=L.list,S=list.reduce((a,x)=>a+x.secs,0);let a=0,h='';list.forEach((x,i)=>{const w=x.secs/S*100,l=a/S*100;a+=x.secs;h+=`<div class="sg${i===L.i?' sel':i<L.i?' past':''}" style="left:${l}%;width:${w}%;background:${x.c}"><span class="ic">${x.sh}</span></div>`});
+  const pos=list.slice(0,L.i).reduce((s,x)=>s+x.secs,0)+(list[L.i]?Math.min(L.el,list[L.i].secs):0);h+=`<div class="cr" style="left:${Math.min(100,pos/S*100)}%"></div>`;$('#lTL').innerHTML=h}
+function liveR(){
+  if(L.kind==='ses') L.list=sesList(); else L.list=phList();
+  const b=L.list[L.i], n=L.list[L.i+1], d=new Date();
+  $('#lClock').textContent='🕒 '+hm(d.getHours()*60+d.getMinutes());
+  if(!b){$('#lT').textContent=T('Fin! 🎉','¡Fin! 🎉');$('#lTime').textContent='';$('#lKeys').innerHTML='';$('#lNext').textContent='—'}
+  else{const left=b.secs-L.el;$('#lT').textContent=b.t;$('#lTime').textContent=(left<0?'+':'')+ms(left);$('#lTime').className=left<0?'over':left<=60?'warn':'';
+    $('#lKeys').innerHTML=b.keys.map(k=>`<li>• ${esc(k)}</li>`).join('');$('#lNowBox').style.borderColor=b.c;
+    $('#lNext').textContent=n?`${n.t} · ${Math.round(n.secs/60)}'`:T('Fin','Fin')}
+  const rem=L.list.reduce((a,x)=>a+x.secs,0)-L.tot;
+  $('#lLeft').textContent=(L.kind==='ses'?T('Sesión: ','Sesión: '):T('Xogo: ','Juego: '))+(rem<0?'+':'')+ms(rem);
+  $('#lPlay').textContent=L.run?'⏸ '+T('Pausa','Pausa'):'▶ '+T('Comezar','Empezar');
+  $('#lNextB').textContent=T('Seguinte ▶','Siguiente ▶');
+  liveTL();
+}
+let actx;function beep(f,d){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function openLive(kind){clearInterval(L.iv);L={kind,list:[],i:0,el:0,tot:0,run:false,iv:null};
+  if(kind==='ses'){const n=nowMin(),s=startMin();if(n>=s&&n<s+total()){const i=BL.findIndex((b,k)=>n<blockStart(k)+durs[k]);L.i=i;L.el=Math.round((n-blockStart(i))*60);L.tot=Math.round((n-s)*60)}}
+  $('#live').classList.add('on');liveR()}
+$('#goLive').onclick=()=>openLive('ses');
+$('#phLive').onclick=()=>openLive('ph');
+$('#lClose').onclick=()=>{clearInterval(L.iv);L.run=false;$('#live').classList.remove('on')};
+$('#lPlay').onclick=()=>{L.run=!L.run;clearInterval(L.iv);if(L.run)L.iv=setInterval(()=>{L.el++;L.tot++;const b=L.list[L.i];if(b){const left=b.secs-L.el;if(left===60)beep(880,.15);if(left===0)beep(440,.4)}liveR()},1000);liveR()};
+$('#lNextB').onclick=()=>{if(L.i<L.list.length){L.i++;L.el=0;beep(660,.08);liveR()}};
+$('#lPrev').onclick=()=>{if(L.i>0){L.i--;L.el=0;liveR()}};
+
+/* ================= PESTANAS E IDIOMA ================= */
+const TABS=[['plan',['📋 Plan','📋 Plan']],['xogo',['🃏 Xogo','🃏 Juego']],['modelos',['📚 Modelos','📚 Modelos']],['tarxetas',['🎴 Tarxetas','🎴 Tarjetas']]];
+function curTab(){const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'plan'}
+function renderTabs(){
+  $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${curTab()===t[0]?'on':''}">${TT(t[1])}</button>`).join('');
+  $$('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+curTab()));
+}
+window.addEventListener('hashchange',()=>{renderTabs();window.scrollTo(0,0)});
+function setLang(l){
+  lang=l;store.set('lang',l);document.body.className=l;document.documentElement.lang=l;
+  $('#langCur').innerHTML=`<svg class="flag"><use href="#f-${l}"/></svg>`;
+  $('#langMenu').innerHTML=['gl','es'].filter(x=>x!==l).map(x=>`<button data-l="${x}"><svg class="flag"><use href="#f-${x}"/></svg></button>`).join('');
+  $$('#langMenu button').forEach(b=>b.onclick=e=>{e.stopPropagation();$('#lang').classList.remove('open');setLang(b.dataset.l)});
+  renderAll(); if($('#live').classList.contains('on')) liveR();
+}
+$('#langCur').onclick=e=>{e.stopPropagation();$('#lang').classList.toggle('open')};
+document.addEventListener('click',()=>$('#lang').classList.remove('open'));
+function renderAll(){renderTabs();renderHead();renderBlocks();renderNow();renderObjs();renderMat();renderXogo();renderModels();renderCards()}
+setInterval(()=>{renderNow();if($('#live').classList.contains('on')&&!L.run)liveR()},20000);
+setLang(lang);
+</script>
+</body>
+</html>

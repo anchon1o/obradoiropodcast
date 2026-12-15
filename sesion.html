@@ -155,6 +155,70 @@ h3{font-size:16px;margin:18px 0 6px}
 .lb{display:grid;grid-template-columns:1fr 2fr 2fr;gap:10px}
 .lb .btn{padding:14px;font-size:18px}
 footer{color:var(--mut);font-size:13px;margin-top:30px}
+.stick{position:sticky;top:0;z-index:10;background:rgba(18,19,21,.96);backdrop-filter:blur(8px);margin:8px -16px 0;padding:6px 16px 0;border-bottom:1px solid var(--line)}
+nav.tabs{position:static;margin:0;padding:6px 0 8px;border:0;background:none}
+#tbar .tb-row{display:flex;align-items:center;gap:10px;font-size:15px}
+#tbar .tb-c{font:700 16px var(--mono)}
+#tbar .tb-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tbar .tb-b{color:#111;font-weight:800;border-radius:99px;padding:1px 9px;font-size:13px}
+#tbar .tb-s{color:var(--mut);font-size:13px}
+#tbar .tb-l{font:700 17px var(--mono)}#tbar .tb-l.warn{color:var(--amber)}
+#tbar .tb-r{font:600 12px var(--mono);color:var(--mut);display:flex;gap:6px;align-items:center}
+#tbar .tb-r .btn{padding:3px 8px;font-size:11px}
+.tb-bar{position:relative;height:7px;border-radius:99px;overflow:hidden;background:var(--panel2);margin:6px 0 2px}
+.tb-bar i{position:absolute;top:0;bottom:0;opacity:.85}
+.tb-bar b{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 6px #fff}
+.bx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:620px){.bx{grid-template-columns:1fr}}
+.bx div{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:14px}
+.bx h5,.s-box h5{margin:0 0 4px;font-size:12px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.bx ul{margin:0;padding-left:18px}.bx li{margin:2px 0}
+/* presentación */
+#v-pres{padding-bottom:70px}
+#slide{min-height:calc(100vh - 190px);padding:14px 0}
+.s-hd{display:flex;align-items:center;gap:16px;border-left:10px solid var(--c);padding:4px 0 4px 16px;margin-bottom:12px}
+.s-ic{font-size:clamp(40px,6vw,80px)}
+.s-tm{font:700 clamp(13px,1.4vw,20px) var(--mono);color:var(--mut)}
+.s-t{font-size:clamp(26px,4vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.s-goal{font-size:clamp(17px,2vw,28px);color:#ddd;margin:6px 0 14px}
+.s-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.s-boxes{grid-template-columns:1fr}}
+.s-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:clamp(15px,1.6vw,24px)}
+.s-box ul{margin:0;padding-left:22px}.s-box li{margin:4px 0}
+.s-box h5{font-size:clamp(12px,1.1vw,16px)}
+.s-co{background:#16202e;border-color:#2b4a72}.s-co p{margin:0;font-style:italic}
+.s-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.s-steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:clamp(15px,1.7vw,25px);line-height:1.35}
+.s-steps li.on{border:3px solid var(--c);background:#1f2228;box-shadow:0 0 24px #0008}
+.s-steps li.past{opacity:.45}
+.s-n{width:clamp(30px,3vw,46px);height:clamp(30px,3vw,46px);border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.s-pb{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:8px}.s-pb i{display:block;height:100%;background:var(--green)}
+.s-cover{text-align:center;padding-top:2vh}
+.s-big{font-size:clamp(32px,6vw,88px);margin:10px 0;letter-spacing:-.03em;line-height:1.05}
+.s-sub{font-size:clamp(16px,2vw,28px);color:var(--mut);margin:6px 0}
+.s-agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.s-agenda button{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:12px;color:var(--txt);cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
+.s-agenda span{font-size:clamp(26px,3vw,44px)}.s-agenda b{font-size:clamp(14px,1.4vw,20px);line-height:1.15}.s-agenda small{font:700 13px var(--mono);color:var(--mut)}
+.s-objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.s-objs div{background:var(--panel2);border-radius:12px;padding:10px;font-size:clamp(14px,1.3vw,19px);font-weight:700;display:flex;gap:8px;align-items:center;text-align:left}
+.s-objs span{font-size:24px}
+.s-leg{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.s-leg div{font-size:clamp(14px,1.4vw,20px)}.s-leg b{font-size:inherit}
+.s-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.s-tips div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:clamp(15px,1.5vw,22px);display:flex;gap:10px}
+.s-tips span{font-size:clamp(22px,2.2vw,34px)}
+.s-marks{display:flex;flex-wrap:wrap;gap:10px}
+.s-marks div{background:var(--panel2);border-radius:12px;padding:8px 14px;font-size:clamp(15px,1.5vw,22px)}
+.s-marks b{font-family:var(--mono);color:var(--amber);margin-right:8px;font-size:1.2em}
+.s-five li{font-size:clamp(17px,2vw,30px)}
+.s-rec{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.s-rec span{color:#fff;font-weight:800;border-radius:99px;padding:6px 14px;font-size:clamp(14px,1.4vw,20px)}
+body[data-tab=pres] .wrap{max-width:1680px}
+body[data-tab=pres] header h1,body[data-tab=pres] header .meta{display:none}
+body[data-tab=pres] header{min-height:40px}
+@media(min-width:1300px){body[data-tab=pres] .s-boxes{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:520px){#tbar .tb-s,#tbar .tb-r>span:first-child{display:none}}
+.snav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(18,19,21,.96);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;align-items:center;padding:8px}
+.snav .btn{padding:10px 18px}
+#sNum{font:700 15px var(--mono);color:var(--mut);min-width:64px;text-align:center}
 </style>
 </head>
 <body class="gl">
@@ -173,7 +237,13 @@ footer{color:var(--mut);font-size:13px;margin-top:30px}
     <span id="endTxt"></span>
   </div>
 </header>
-<nav class="tabs" id="tabs"></nav>
+<div class="stick"><div id="tbar"></div><nav class="tabs" id="tabs"></nav></div>
+
+<!-- ============ PRESENTACIÓN ============ -->
+<section class="view" id="v-pres">
+  <div id="slide"></div>
+  <div class="snav" id="snav"><button class="btn" id="sPrev">◀</button><span id="sNum"></span><button class="btn pri" id="sNext">▶</button><button class="btn" id="sNow">📍 <span class="gl">Agora</span><span class="es">Ahora</span></button><button class="btn" id="sFull">⛶</button></div>
+</section>
 
 <!-- ============ PLAN ============ -->
 <section class="view" id="v-plan">
@@ -445,83 +515,122 @@ const BL=[
  {id:'intro',ic:'👋',c:'#a46bff',d:10,tut:'podcast',sh:['Intro','Intro'],
   t:['Benvida e que é un podcast','Bienvenida y qué es un podcast'],
   goal:['Crear grupo, saber que imos facer e para que, e acordar as normas do estudio.','Crear grupo, saber qué vamos a hacer y para qué, y acordar las normas del estudio.'],
-  say:['«Benvidas e benvidos ao estudio. Hoxe imos facer radio… sen antena. Un podcast é un programa de audio que se escoita cando queres. E o máis importante: faise en equipo. Ao final da tarde teremos gravado o comezo do voso primeiro programa.»','«Bienvenidas y bienvenidos al estudio. Hoy vamos a hacer radio… sin antena. Un podcast es un programa de audio que se escucha cuando quieres. Y lo más importante: se hace en equipo. Al final de la tarde tendremos grabado el comienzo de vuestro primer programa.»'],
+  ob:[['Saber que é un podcast e como se fai.','Saber qué es un podcast y cómo se hace.'],['Coñecer o percorrido da sesión e para que serve cada parte.','Conocer el recorrido de la sesión y para qué sirve cada parte.'],['Formar os grupos e acordar as normas do estudio.','Formar los grupos y acordar las normas del estudio.']],
+  tr:[['Presentarse en voz alta diante do grupo.','Presentarse en voz alta delante del grupo.'],['Vocabulario básico: episodio, sintonía, escaleta, locución.','Vocabulario básico: episodio, sintonía, escaleta, locución.']],
+  me:[['A confianza para falar diante doutras persoas.','La confianza para hablar delante de otras personas.'],['A escoita desde o primeiro minuto.','La escucha desde el primer minuto.']],
+  co:['Un podcast é un traballo colectivo: cada voz e cada rol importan.','Un podcast es un trabajo colectivo: cada voz y cada rol importan.'],
+  say:['«Benvidas e benvidos ao estudio. Hoxe imos facer radio… sen antena. Un podcast é un programa de audio que se escoita cando queres. E o máis importante: faise en equipo. Hoxe imos planificar un programa, darlle voz a uns textos e gravalos coa mesa.»','«Bienvenidas y bienvenidos al estudio. Hoy vamos a hacer radio… sin antena. Un podcast es un programa de audio que se escucha cuando quieres. Y lo más importante: se hace en equipo. Hoy vamos a planificar un programa, dar voz a unos textos y grabarlos con la mesa.»'],
   steps:[
    [['Ronda de presentación: nome + unha voz que che guste (radio, podcast, youtuber, cantante…). Sen micro, en círculo.','Ronda de presentación: nombre + una voz que te guste (radio, podcast, youtuber, cantante…). Sin micro, en círculo.'],3],
-   [['Que é un podcast: radio vs podcast, partes dun episodio (sintonía, presentación, contido, peche) e o proceso: escaleta → contidos → gravación.','Qué es un podcast: radio vs podcast, partes de un episodio (sintonía, presentación, contenido, cierre) y el proceso: escaleta → contenidos → grabación.'],3],
-   [['Obxectivos: amosar as 8 tarxetas de obxectivos. Pregunta: «Cal vos parece máis difícil?»','Objetivos: mostrar las 8 tarjetas de objetivos. Pregunta: «¿Cuál os parece más difícil?»'],2],
+   [['Que é un podcast: radio vs podcast, partes dun episodio (sintonía, presentación, contido, peche).','Qué es un podcast: radio vs podcast, partes de un episodio (sintonía, presentación, contenido, cierre).'],2],
+   [['Percorrido da sesión: escaleta → locución → técnica → escoita. Obxectivos de cada parte.','Recorrido de la sesión: escaleta → locución → técnica → escucha. Objetivos de cada parte.'],3],
    [['Normas do estudio (5). Acordámolas xuntos.','Normas del estudio (5). Las acordamos juntos.'],1],
-   [['Facer grupos de 3-4. Cada grupo colle un monte de tarxetas e un rotulador.','Hacer grupos de 3-4. Cada grupo coge un montón de tarjetas y un rotulador.'],1]
+   [['Facer grupos de 3-4. Cada grupo colle un monte de tarxetas, un rotulador e o seu texto.','Hacer grupos de 3-4. Cada grupo coge un montón de tarjetas, un rotulador y su texto.'],1]
   ],
   tips:[['Se vai xusto: na ronda, só o nome.','Si va justo: en la ronda, solo el nombre.']],
-  keys:[['Que é un podcast?','¿Qué es un podcast?'],['Para que estamos aquí','Para qué estamos aquí'],['Normas: quendas e escoita','Normas: turnos y escucha'],['Grupos de 3-4','Grupos de 3-4']],
-  mat:[['Proxector co titorial','Proyector con el tutorial'],['Tarxetas de obxectivos (ou esta web)','Tarjetas de objetivos (o esta web)']]},
+  keys:[['Que é un podcast?','¿Qué es un podcast?'],['O plan de hoxe','El plan de hoy'],['Normas: quendas e escoita','Normas: turnos y escucha'],['Grupos de 3-4','Grupos de 3-4']],
+  mat:[['Pantalla grande con esta web','Pantalla grande con esta web']]},
  {id:'esc',ic:'🃏',c:'#3d8bff',d:20,tut:'escaleta',sh:['Escaleta','Escaleta'],
   t:['O xogo da escaleta','El juego de la escaleta'],
   goal:['Planificar en equipo un programa de 20 minutos coas tarxetas de cores: que pasa, en que orde, canto dura e quen fala.','Planificar en equipo un programa de 20 minutos con las tarjetas de colores: qué pasa, en qué orden, cuánto dura y quién habla.'],
+  ob:[['Planificar en equipo un programa de 20 minutos.','Planificar en equipo un programa de 20 minutos.'],['Entender a estrutura dun programa: apertura, bloques, transicións e peche.','Entender la estructura de un programa: apertura, bloques, transiciones y cierre.'],['Axustar os contidos ao tempo dispoñible.','Ajustar los contenidos al tiempo disponible.']],
+  tr:[['Decidir en grupo.','Decidir en grupo.'],['O código de cores e os tipos de sección.','El código de colores y los tipos de sección.'],['Calcular e repartir tempos.','Calcular y repartir tiempos.']],
+  me:[['A organización.','La organización.'],['Negociar e ceder.','Negociar y ceder.'],['A xestión do tempo.','La gestión del tiempo.']],
+  co:['Sen mapa non hai programa: a escaleta fai que todo o equipo saiba que pasa e cando.','Sin mapa no hay programa: la escaleta hace que todo el equipo sepa qué pasa y cuándo.'],
   say:['«Ningún programa se improvisa enteiro: todos teñen un mapa. Ese mapa chámase escaleta. E hoxe imos construílo… con cartas.»','«Ningún programa se improvisa entero: todos tienen un mapa. Ese mapa se llama escaleta. Y hoy vamos a construirlo… con cartas.»'],
   steps:[
    [['Código de cores: proxectar a lenda e ensinar unha tarxeta de cada cor (anverso e reverso).','Código de colores: proyectar la leyenda y enseñar una tarjeta de cada color (anverso y reverso).'],2],
    [['Analizar un modelo: cada grupo recibe un modelo impreso distinto. Preguntas: con que cor empeza e remata? Onde van as amarelas? Cal é o bloque máis longo? Que tipo de programa é?','Analizar un modelo: cada grupo recibe un modelo impreso distinto. Preguntas: ¿con qué color empieza y termina? ¿Dónde van las amarillas? ¿Cuál es el bloque más largo? ¿Qué tipo de programa es?'],4],
    [['Construír: tema e nome do programa → escoller tarxetas → poñelas en fila na mesa → escribir a duración no reverso. Total: 20:00.','Construir: tema y nombre del programa → elegir tarjetas → ponerlas en fila en la mesa → escribir la duración en el reverso. Total: 20:00.'],8],
-   [['Carta reto: sácase un reto ao chou (pestana Xogo) e cada grupo adapta a súa fila.','Carta reto: se saca un reto al azar (pestaña Juego) y cada grupo adapta su fila.'],1],
+   [['Carta reto: sácase un reto ao chou e cada grupo adapta a súa fila.','Carta reto: se saca un reto al azar y cada grupo adapta su fila.'],1],
    [['Voces e roles: escribir quen fala en cada tarxeta e repartir presentación, técnica, guion e produción.','Voces y roles: escribir quién habla en cada tarjeta y repartir presentación, técnica, guion y producción.'],2],
    [['Posta en común: cada grupo amosa a súa fila en 30 s; o resto adiviña a que modelo se parece e fai unha pregunta.','Puesta en común: cada grupo muestra su fila en 30 s; el resto adivina a qué modelo se parece y hace una pregunta.'],3]
   ],
   tips:[['Se vai xusto: saltar a análise e construír co modelo á vista.','Si va justo: saltar el análisis y construir con el modelo a la vista.'],['Se sobra tempo: segunda carta reto.','Si sobra tiempo: segunda carta reto.'],['Usa o comprobador (pestana Xogo) para revisar as filas dos grupos.','Usa el comprobador (pestaña Juego) para revisar las filas de los grupos.']],
   keys:[['Empeza e remata en AZUL','Empieza y termina en AZUL'],['Amarelas entre seccións','Amarillas entre secciones'],['Duración no reverso · total 20:00','Duración en el reverso · total 20:00'],['Quen fala en cada tarxeta','Quién habla en cada tarjeta']],
-  mat:[['Kit de tarxetas (un monte por grupo)','Kit de tarjetas (un montón por grupo)'],['Modelos de escaleta impresos','Modelos de escaleta impresos'],['Rotuladores borrables + panos','Rotuladores borrables + trapos'],['Cronómetro','Cronómetro']]},
+  mat:[['Kit de tarxetas (un monte por grupo)','Kit de tarjetas (un montón por grupo)'],['Modelos de escaleta impresos','Modelos de escaleta impresos'],['Rotuladores borrables + panos','Rotuladores borrables + trapos']]},
  {id:'loc',ic:'🗣️',c:'#33d17a',d:25,tut:'contido',sh:['Locución','Locución'],
-  t:['Locución e contido','Locución y contenido'],
-  goal:['Perder o medo ao micro, falar claro, escoitar de verdade e preparar a apertura do programa.','Perder el miedo al micro, hablar claro, escuchar de verdad y preparar la apertura del programa.'],
-  say:['«Xa sabemos QUE imos contar. Agora traballamos o COMO. A voz é o noso instrumento: hai que quentala, afinala e darlle intención.»','«Ya sabemos QUÉ vamos a contar. Ahora trabajamos el CÓMO. La voz es nuestro instrumento: hay que calentarla, afinarla y darle intención.»'],
+  t:['Locución: textos a varias voces','Locución: textos a varias voces'],
+  goal:['Dar voz a un texto con varios personaxes: que soe natural, expresivo e que se entenda ben.','Dar voz a un texto con varios personajes: que suene natural, expresivo y que se entienda bien.'],
+  ob:[['Interpretar un texto sen que pareza lido: soar natural, como se o estiveses contando.','Interpretar un texto sin que parezca leído: sonar natural, como si lo estuvieras contando.'],['Ler de forma expresiva: intención e emoción de cada personaxe.','Leer de forma expresiva: intención y emoción de cada personaje.'],['Usar pausas e respiración para que se entenda ben.','Usar pausas y respiración para que se entienda bien.'],['Vocalizar e controlar o ritmo e o volume.','Vocalizar y controlar el ritmo y el volumen.'],['Escoitar e reaccionar ás outras voces: dar e coller a quenda.','Escuchar y reaccionar a las otras voces: dar y coger el turno.']],
+  tr:[['Respiración e quentamento da voz.','Respiración y calentamiento de la voz.'],['Marcar o texto: pausas e palabras clave.','Marcar el texto: pausas y palabras clave.'],['Dar vida a un personaxe.','Dar vida a un personaje.'],['O diálogo entre voces.','El diálogo entre voces.']],
+  me:[['A dicción e o ritmo.','La dicción y el ritmo.'],['A expresividade e a naturalidade.','La expresividad y la naturalidad.'],['A seguridade ao falar.','La seguridad al hablar.']],
+  co:['Na radio só existe a voz: quen escoita non ve, así que todo o que queiras transmitir ten que estar no son. E un texto a varias voces só funciona se nos escoitamos.','En la radio solo existe la voz: quien escucha no ve, así que todo lo que quieras transmitir tiene que estar en el sonido. Y un texto a varias voces solo funciona si nos escuchamos.'],
+  say:['«Xa temos o mapa. Agora traballamos a voz, que é o noso instrumento. O reto: ler un texto… sen que se note que o estamos lendo.»','«Ya tenemos el mapa. Ahora trabajamos la voz, que es nuestro instrumento. El reto: leer un texto… sin que se note que lo estamos leyendo.»'],
   steps:[
-   [['Quentamento en círculo: respiración (inspirar en 4, botar en «sss» en 8, tres veces), beizos («brrr»), lingua, vocais esaxeradas e trabalinguas.','Calentamiento en círculo: respiración (inspirar en 4, soltar en «sss» en 8, tres veces), labios («brrr»), lengua, vocales exageradas y trabalenguas.'],5],
-   [['Para os ollos ou para o oído: ler en voz alta as dúas versións da noticia (↓). Cal se entende mellor? Que cambiou?','Para los ojos o para el oído: leer en voz alta las dos versiones de la noticia (↓). ¿Cuál se entiende mejor? ¿Qué ha cambiado?'],5],
-   [['Conta en 1 minuto, por parellas: «o obxecto máis raro da miña casa». A outra persoa resume en 20 s o que escoitou. Cambio.','Cuenta en 1 minuto, por parejas: «el objeto más raro de mi casa». La otra persona resume en 20 s lo que ha escuchado. Cambio.'],6],
-   [['Intención: a mesma frase con intencións distintas (↓). Cada persoa saca unha e o resto adiviña.','Intención: la misma frase con intenciones distintas (↓). Cada persona saca una y el resto adivina.'],4],
-   [['Preparar a apertura: cada grupo escribe no reverso da súa tarxeta AZUL os puntos clave do saúdo. Quen presenta ensaia 2 veces en voz alta e o grupo dálle un consello.','Preparar la apertura: cada grupo escribe en el reverso de su tarjeta AZUL los puntos clave del saludo. Quien presenta ensaya 2 veces en voz alta y el grupo le da un consejo.'],5]
+   [['Quentamento en círculo: respiración (inspirar en 4, botar en «sss» en 8, tres veces), beizos («brrr»), lingua, vocais esaxeradas e trabalinguas.','Calentamiento en círculo: respiración (inspirar en 4, soltar en «sss» en 8, tres veces), labios («brrr»), lengua, vocales exageradas y trabalenguas.'],4],
+   [['Lido ou contado? O docente le un fragmento «lido» e logo «contado». Que cambiou? Repasamos as claves e o código de marcas.','¿Leído o contado? El docente lee un fragmento «leído» y luego «contado». ¿Qué ha cambiado? Repasamos las claves y el código de marcas.'],3],
+   [['Ensaio por grupos co seu texto (cada persoa, un personaxe): 1) ler sentados para entendelo e marcar pausas; 2) ler de pé coa intención de cada personaxe; 3) pasada final escoitándose e reaccionando.','Ensayo por grupos con su texto (cada persona, un personaje): 1) leer sentados para entenderlo y marcar pausas; 2) leer de pie con la intención de cada personaje; 3) pasada final escuchándose y reaccionando.'],12],
+   [['Mostra: cada grupo le o seu texto (1-2 min). Outro grupo dálle unha cousa boa e unha a mellorar.','Muestra: cada grupo lee su texto (1-2 min). Otro grupo le da una cosa buena y una a mejorar.'],6]
   ],
   extra:'loc',
-  tips:[['Se vai xusto: quitar a intención (paso 4).','Si va justo: quitar la intención (paso 4).'],['Consellos para a voz: sorrí ao falar (óese), fala a unha persoa, fai pausas, non leas pegado ao papel.','Consejos para la voz: sonríe al hablar (se oye), habla a una persona, haz pausas, no leas pegado al papel.']],
-  keys:[['Respirar e quentar','Respirar y calentar'],['Frases curtas, unha idea por frase','Frases cortas, una idea por frase'],['Escoitar para resumir','Escuchar para resumir'],['Preparar a tarxeta AZUL','Preparar la tarjeta AZUL']],
-  mat:[['Noticia nas dúas versións (proxectada)','Noticia en las dos versiones (proyectada)'],['Auga','Agua']]},
+  tips:[['Se vai xusto: na mostra, só un fragmento de cada texto.','Si va justo: en la muestra, solo un fragmento de cada texto.'],['Pasea polos grupos durante o ensaio: escoita e dá un só consello concreto a cada un.','Pasea por los grupos durante el ensayo: escucha y da un solo consejo concreto a cada uno.']],
+  keys:[['Que non pareza lido','Que no parezca leído'],['Pausas e respiración','Pausas y respiración'],['Intención de cada personaxe','Intención de cada personaje'],['Escoitar e reaccionar','Escuchar y reaccionar']],
+  mat:[['Textos subliñados (un por grupo, unha copia por persoa)','Textos subrayados (uno por grupo, una copia por persona)'],['Lapis para marcar','Lápices para marcar'],['Auga','Agua']]},
  {id:'tec',ic:'🎛️',c:'#ff9a3a',d:25,tut:'mesa',sh:['Técnica','Técnica'],
   t:['Parte técnica: a mesa','Parte técnica: la mesa'],
-  goal:['Coñecer o básico da RØDECaster Pro II e gravar a apertura de cada grupo seguindo a súa escaleta.','Conocer lo básico de la RØDECaster Pro II y grabar la apertura de cada grupo siguiendo su escaleta.'],
-  say:['«A mesa parece unha nave espacial, pero hoxe só imos usar cinco cousas: micro, ganancia, fader, pads e REC.»','«La mesa parece una nave espacial, pero hoy solo vamos a usar cinco cosas: micro, ganancia, fader, pads y REC.»'],
+  goal:['Coñecer o básico da RØDECaster Pro II e gravar a lectura de cada grupo.','Conocer lo básico de la RØDECaster Pro II y grabar la lectura de cada grupo.'],
+  ob:[['Coñecer as partes básicas da RØDECaster Pro II.','Conocer las partes básicas de la RØDECaster Pro II.'],['Axustar micros e niveis: ganancia, fader e cascos.','Ajustar micros y niveles: ganancia, fader y cascos.'],['Gravar en tarxeta e saber onde queda a gravación.','Grabar en tarjeta y saber dónde queda la grabación.'],['Gravar a lectura de cada grupo, unha voz por micro.','Grabar la lectura de cada grupo, una voz por micro.']],
+  tr:[['Montar e probar os micros.','Montar y probar los micros.'],['A proba de son.','La prueba de sonido.'],['REC, pads e roles técnicos.','REC, pads y roles técnicos.']],
+  me:[['A calidade do son.','La calidad del sonido.'],['A autonomía co equipo.','La autonomía con el equipo.'],['O coidado do material.','El cuidado del material.']],
+  co:['A técnica está ao servizo da voz: un bo son fai que se escoite o traballo de todo o grupo. E o silencio no estudio tamén é parte do traballo.','La técnica está al servicio de la voz: un buen sonido hace que se escuche el trabajo de todo el grupo. Y el silencio en el estudio también es parte del trabajo.'],
+  say:['«A mesa parece unha nave espacial, pero hoxe só imos usar cinco cousas: micro, ganancia, fader, cascos e REC.»','«La mesa parece una nave espacial, pero hoy solo vamos a usar cinco cosas: micro, ganancia, fader, cascos y REC.»'],
   steps:[
-   [['Demostración: conectar o micro, escoller o preset, axustar a ganancia (picos entre −6 e −3), fader na liña grosa, cascos, pads e REC (toque = gravar/pausa · manter = parar).','Demostración: conectar el micro, elegir el preset, ajustar la ganancia (picos entre −6 y −3), fader en la línea gruesa, cascos, pads y REC (toque = grabar/pausa · mantener = parar).'],8],
-   [['Uso do micro: catro dedos de distancia, falar de fronte, non tocar nada.','Uso del micro: cuatro dedos de distancia, hablar de frente, no tocar nada.'],2],
-   [['Gravación por grupos (3 min cada un): sintonía (pad 1) → APERTURA (tarxeta azul) → ráfaga (pad 2) → 1 minuto do primeiro bloque. Técnica na mesa; produción co cronómetro.','Grabación por grupos (3 min cada uno): sintonía (pad 1) → APERTURA (tarjeta azul) → ráfaga (pad 2) → 1 minuto del primer bloque. Técnica en la mesa; producción con el cronómetro.'],12],
+   [['Obradoiro da mesa (titorial): partes, conectar o micro, preset, ganancia (picos entre −6 e −3), fader na liña grosa, cascos e REC.','Taller de la mesa (tutorial): partes, conectar el micro, preset, ganancia (picos entre −6 y −3), fader en la línea gruesa, cascos y REC.'],8],
+   [['Proba de son por grupos: cada personaxe no seu micro, á distancia boa, e axuste de niveis.','Prueba de sonido por grupos: cada personaje en su micro, a la distancia buena, y ajuste de niveles.'],4],
+   [['Gravación: cada grupo grava o seu texto (2-3 min). Unha persoa do grupo leva a mesa; se dá tempo, sintonía no pad 1 ao comezo.','Grabación: cada grupo graba su texto (2-3 min). Una persona del grupo lleva la mesa; si da tiempo, sintonía en el pad 1 al principio.'],10],
    [['Mentres grava un grupo, o resto escoita en silencio e anota unha cousa boa e unha a mellorar.','Mientras graba un grupo, el resto escucha en silencio y anota una cosa buena y una a mejorar.'],3]
   ],
-  tips:[['Prepara os pads antes: 1 sintonía · 2 ráfaga · 3 timbre · 4 aplausos.','Prepara los pads antes: 1 sintonía · 2 ráfaga · 3 timbre · 4 aplausos.'],['Se vai xusto: só sintonía + apertura (1 min por grupo).','Si va justo: solo sintonía + apertura (1 min por grupo).']],
+  extra:'tec',
+  tips:[['Prepara os pads antes: 1 sintonía · 2 ráfaga · 3 timbre · 4 aplausos.','Prepara los pads antes: 1 sintonía · 2 ráfaga · 3 timbre · 4 aplausos.'],['Se vai xusto: gravar só a primeira metade de cada texto.','Si va justo: grabar solo la primera mitad de cada texto.']],
   keys:[['Ganancia: picos entre −6 e −3','Ganancia: picos entre −6 y −3'],['Fader na liña grosa','Fader en la línea gruesa'],['REC: toque = gravar · manter = parar','REC: toque = grabar · mantener = parar'],['Silencio cando REC está vermello','Silencio cuando REC está rojo']],
-  mat:[['RØDECaster Pro II + fonte','RØDECaster Pro II + fuente'],['Micros + cables XLR','Micros + cables XLR'],['Cascos','Cascos'],['Tarxeta microSD','Tarjeta microSD'],['Pads cargados (sintonía, ráfaga, timbre)','Pads cargados (sintonía, ráfaga, timbre)']]},
+  mat:[['RØDECaster Pro II + fonte','RØDECaster Pro II + fuente'],['Micros + cables XLR (un por personaxe)','Micros + cables XLR (uno por personaje)'],['Cascos','Cascos'],['Tarxeta microSD','Tarjeta microSD'],['Pads cargados (sintonía, ráfaga)','Pads cargados (sintonía, ráfaga)']]},
  {id:'peche',ic:'🎧',c:'#ff6bc8',d:10,tut:'archivos',sh:['Peche','Cierre'],
   t:['Escoita e peche','Escucha y cierre'],
   goal:['Escoitarnos, valorar o proceso colectivo e saber que vén despois.','Escucharnos, valorar el proceso colectivo y saber qué viene después.'],
+  ob:[['Escoitar o resultado do traballo.','Escuchar el resultado del trabajo.'],['Valorar o proceso, non só o produto.','Valorar el proceso, no solo el producto.'],['Saber que mellorar na próxima sesión.','Saber qué mejorar en la próxima sesión.']],
+  tr:[['A escoita crítica e respectuosa.','La escucha crítica y respetuosa.'],['A autoavaliación en grupo.','La autoevaluación en grupo.']],
+  me:[['Dar e recibir comentarios construtivos.','Dar y recibir comentarios constructivos.']],
+  co:['Escoitarse gravado cambia como nos oímos: é o primeiro paso para mellorar.','Escucharse grabado cambia cómo nos oímos: es el primer paso para mejorar.'],
   say:['«Escoitémonos. Non buscamos a perfección: buscamos o que aprendemos xuntos.»','«Escuchémonos. No buscamos la perfección: buscamos lo que hemos aprendido juntos.»'],
   steps:[
    [['Escoitar 1 minuto de cada gravación polos altofalantes.','Escuchar 1 minuto de cada grabación por los altavoces.'],5],
    [['Ronda: «Aprendín…» e «Mellorariamos…» (do grupo, non de persoas). Man alzada: que obxectivo traballamos máis?','Ronda: «He aprendido…» y «Mejoraríamos…» (del grupo, no de personas). Mano alzada: ¿qué objetivo hemos trabajado más?'],4],
-   [['Próxima sesión: gravar o programa completo seguindo a escaleta. Facede unha foto da vosa fila de tarxetas!','Próxima sesión: grabar el programa completo siguiendo la escaleta. ¡Haced una foto de vuestra fila de tarjetas!'],1]
+   [['Próxima sesión: gravar o programa seguindo a escaleta. Facede unha foto da vosa fila de tarxetas!','Próxima sesión: grabar el programa siguiendo la escaleta. ¡Haced una foto de vuestra fila de tarjetas!'],1]
   ],
   tips:[['Recolle as tarxetas por cores para a próxima vez.','Recoge las tarjetas por colores para la próxima vez.']],
   keys:[['Escoitamos as gravacións','Escuchamos las grabaciones'],['Aprendín… / Mellorariamos…','He aprendido… / Mejoraríamos…'],['📸 Foto da fila de tarxetas','📸 Foto de la fila de tarjetas']],
   mat:[['Altofalantes conectados','Altavoces conectados']]}
 ];
-const EXTRA={loc:()=>`
+const READ_TIPS=[
+ ['🧠','Entende antes de ler: de que vai, quen es, a quen lle falas e que queres.','Entiende antes de leer: de qué va, quién eres, a quién le hablas y qué quieres.'],
+ ['👀','Os ollos van por diante da voz: mira a frase seguinte mentres dis esta.','Los ojos van por delante de la voz: mira la frase siguiente mientras dices esta.'],
+ ['🗣️','Fálalle a unha persoa, non ao papel.','Háblale a una persona, no al papel.'],
+ ['⏸️','Pausas: respira nos puntos e fai unha micropausa antes da palabra importante.','Pausas: respira en los puntos y haz una micropausa antes de la palabra importante.'],
+ ['✏️','Subliñado = palabra clave: dálle intención, non máis volume.','Subrayado = palabra clave: dale intención, no más volumen.'],
+ ['🎢','Varía o ritmo e o ton: un texto plano adormece.','Varía el ritmo y el tono: un texto plano adormece.'],
+ ['🙂','Se o personaxe sorrí, sorrí ti: óese.','Si el personaje sonríe, sonríe tú: se oye.'],
+ ['👂','Escoita a quen fala antes ca ti e reacciona.','Escucha a quien habla antes que tú y reacciona.'],
+ ['🚫','Se te trabucas, segue: na radio non se para.','Si te equivocas, sigue: en la radio no se para.']
+];
+const MARKS=[['/','pausa curta','pausa corta'],['//','pausa longa','pausa larga'],['___','palabra clave (énfase)','palabra clave (énfasis)'],['↗','subir o ton','subir el tono'],['↘','baixar o ton','bajar el tono'],['(r)','respirar aquí','respirar aquí']];
+const EXTRA={
+ loc:()=>`
+ <h4>${T('Como ler sen que pareza lido','Cómo leer sin que parezca leído')}</h4>
+ <ul>${READ_TIPS.map(r=>`<li>${r[0]} ${T(r[1],r[2])}</li>`).join('')}</ul>
+ <h4>${T('Código de marcas no texto','Código de marcas en el texto')}</h4>
+ <div class="chips">${MARKS.map(m=>`<span class="chip"><b style="font-family:var(--mono)">${m[0]}</b> ${T(m[1],m[2])}</span>`).join('')}</div>
  <h4>${T('Trabalinguas','Trabalenguas')}</h4>
  <div class="txt">${T('«Pedro Pérez Pita, pintor portugués, pinta paisaxes por pouco prezo para poder partir para París.»<br>«Tres tristes tigres tragaban trigo nun trigal.»','«Pedro Pérez Pita, pintor portugués, pinta paisajes por poco precio para poder partir para París.»<br>«Tres tristes tigres tragaban trigo en un trigal.»')}</div>
- <h4>${T('Noticia: para os ollos','Noticia: para los ojos')}</h4>
- <div class="txt">${T('A Escola de Música do Barrio, que este curso conta cun número de alumnado superior ao de anos anteriores, celebrará o vindeiro venres, día 19, ás 19:30 horas, no seu auditorio, situado na planta baixa do edificio principal, un concerto de Nadal no que participarán as agrupacións de coro, orquestra e banda, con entrada libre ata completar a capacidade.','La Escuela de Música del Barrio, que este curso cuenta con un número de alumnado superior al de años anteriores, celebrará el próximo viernes, día 19, a las 19:30 horas, en su auditorio, situado en la planta baja del edificio principal, un concierto de Navidad en el que participarán las agrupaciones de coro, orquesta y banda, con entrada libre hasta completar el aforo.')}</div>
- <h4>${T('Noticia: para o oído','Noticia: para el oído')}</h4>
- <div class="txt">${T('Atención, que hai concerto! Este venres, ás sete e media da tarde, a Escola de Música do Barrio celebra o Nadal. No auditorio. Con coro, orquestra e banda. E a entrada é libre. Así que xa sabes: este venres, ás sete e media, música de Nadal!','¡Atención, que hay concierto! Este viernes, a las siete y media de la tarde, la Escuela de Música del Barrio celebra la Navidad. En el auditorio. Con coro, orquesta y banda. Y la entrada es libre. Así que ya sabes: este viernes, a las siete y media, ¡música de Navidad!')}</div>
- <h4>${T('Intención','Intención')}</h4>
+ <h4>${T('Para o «lido ou contado» (opcional)','Para el «leído o contado» (opcional)')}</h4>
  <div class="txt"><b>${T('FRASE','FRASE')}</b>${T('«Hoxe chegou ao centro algo que ninguén esperaba.»','«Hoy ha llegado al centro algo que nadie esperaba.»')}</div>
- <div class="row"><button class="btn sm" id="intBtn">🎲 ${T('Sortear intención','Sortear intención')}</button><b id="intOut" style="font-size:18px"></b></div>`};
+ <div class="row"><button class="btn sm" id="intBtn">🎲 ${T('Sortear intención','Sortear intención')}</button><b id="intOut" style="font-size:18px"></b></div>`,
+ tec:()=>`
+ <h4>${T('Obradoiro da mesa: abrir no titorial','Taller de la mesa: abrir en el tutorial')}</h4>
+ <div class="row">${TECH_LINKS.map(l=>`<a class="btn sm" href="${TUT}#${l[0]}" style="text-decoration:none">${l[1]} ${T(l[2],l[3])}</a>`).join('')}</div>`
+};
+const TECH_LINKS=[['mesa','🎛️','A mesa','La mesa'],['micros','🎤','Micrófonos','Micrófonos'],['cascos','🎧','Cascos','Cascos'],['altavoces','🔊','Altofalantes','Altavoces'],['grabar','⏺️','Gravar','Grabar'],['archivos','📁','Ficheiros','Archivos'],['pads','🟪','Pads','Pads']];
+
 const INT=[['📰 Noticia seria','📰 Noticia seria'],['🕵️ Misterio','🕵️ Misterio'],['🎉 Alegría','🎉 Alegría'],['📢 Anuncio publicitario','📢 Anuncio publicitario'],['⚽ Retransmisión deportiva','⚽ Retransmisión deportiva'],['🧸 Conto infantil','🧸 Cuento infantil'],['😴 Moito sono','😴 Mucho sueño'],['🤫 Segredo','🤫 Secreto']];
 const D0=BL.map(b=>b.d);
 let durs=store.get('durs2',D0.slice()); if(durs.length!==BL.length) durs=D0.slice();
@@ -579,7 +688,7 @@ function renderBlocks(){
     return `<div class="blk${sel===i?' open':''}" style="border-left-color:${b.c}">
    <div class="hd" data-i="${i}"><div class="ic">${b.ic}</div><div><div class="h">${hm(blockStart(i))} – ${hm(blockStart(i)+durs[i])}</div><div class="t">${TT(b.t)}</div></div>
    <div class="du"><button data-m="${i}">−</button>${durs[i]}'<button data-p="${i}">+</button></div></div>
-   <div class="bd"><h4>${T('Obxectivo','Objetivo')}</h4><div>${TT(b.goal)}</div>
+   <div class="bd"><h4>${T('Obxectivo','Objetivo')}</h4><div>${TT(b.goal)}</div><div class="bx"><div><h5>🎯 ${T('Obxectivos','Objetivos')}</h5><ul>${b.ob.map(x=>`<li>${TT(x)}</li>`).join('')}</ul></div><div><h5>🛠️ ${T('Traballamos','Trabajamos')}</h5><ul>${b.tr.map(x=>`<li>${TT(x)}</li>`).join('')}</ul></div><div><h5>📈 ${T('Melloramos','Mejoramos')}</h5><ul>${b.me.map(x=>`<li>${TT(x)}</li>`).join('')}</ul></div><div><h5>💡 ${T('Conciencia','Conciencia')}</h5>${TT(b.co)}</div></div>
    <h4>${T('Para abrir (que dicir)','Para abrir (qué decir)')}</h4><div class="say">${TT(b.say)}</div>
    <h4>${T('Dinámica','Dinámica')}</h4><ol>${b.steps.map(s=>{const st=acc;acc+=s[1];return `<li><span class="m">${hm(st)} · ${s[1]}'</span> ${TT(s[0])}</li>`}).join('')}</ol>
    ${b.extra?EXTRA[b.extra]():''}
@@ -751,13 +860,99 @@ $('#lPlay').onclick=()=>{L.run=!L.run;clearInterval(L.iv);if(L.run)L.iv=setInter
 $('#lNextB').onclick=()=>{if(L.i<L.list.length){L.i++;L.el=0;beep(660,.08);liveR()}};
 $('#lPrev').onclick=()=>{if(L.i>0){L.i--;L.el=0;liveR()}};
 
+
+/* ================= ESTADO DA SESIÓN (reloxo) ================= */
+function stepTimes(i){const b=BL[i],k=durs[i]/b.d;let a=blockStart(i);return b.steps.map(s=>{const st=a;a+=s[1]*k;return [st,a]})}
+function sess(){
+  const n=nowMin(),s=startMin(),e=s+total();
+  if(n<s) return {ph:'before',left:s-n};
+  if(n>=e) return {ph:'after'};
+  const i=BL.findIndex((b,k)=>n<blockStart(k)+durs[k]);
+  const st=stepTimes(i), j=Math.max(0,st.findIndex(x=>n<x[1]));
+  return {ph:'during',i,j,bLeft:blockStart(i)+durs[i]-n,sLeft:st[j][1]-n,el:n-s,tot:total()};
+}
+const fm=m=>{m=Math.max(0,m);const t=Math.round(m*60);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function renderTbar(){
+  const S=sess(), d=new Date(), clock=hm(d.getHours()*60+d.getMinutes());
+  let txt;
+  if(S.ph==='before') txt=`⏳ ${T('Comeza en','Empieza en')} <b>${S.left>=60?Math.floor(S.left/60)+' h '+Math.round(S.left%60)+' min':Math.ceil(S.left)+' min'}</b>`;
+  else if(S.ph==='after') txt=`✅ ${T('Sesión rematada','Sesión terminada')}`;
+  else {const b=BL[S.i];txt=`<span class="tb-b" style="background:${b.c}">${b.ic} ${TT(b.sh)}</span> <span class="tb-s">${T('paso','paso')} ${S.j+1}/${b.steps.length}</span> <b class="tb-l${S.bLeft<2?' warn':''}">${fm(S.bLeft)}</b>`}
+  const tt=total(), s=startMin(), n=nowMin(); let a=0,seg='';
+  BL.forEach((b,i)=>{seg+=`<i style="left:${a/tt*100}%;width:${durs[i]/tt*100}%;background:${b.c}"></i>`;a+=durs[i]});
+  const pos=Math.max(0,Math.min(1,(n-s)/tt));
+  $('#tbar').innerHTML=`<div class="tb-row"><span class="tb-c">🕒 ${clock}</span><span class="tb-t">${txt}</span><span class="tb-r"><span>${S.ph==='during'?`${Math.floor(S.el)}/${tt}′`:''}</span><button class="btn sm" id="nowStart" title="${T('Empezar agora','Empezar ahora')}">▶ ${T('Agora','Ahora')}</button></span></div><div class="tb-bar">${seg}${S.ph==='during'?`<b style="left:${pos*100}%"></b>`:''}</div>`;
+  $('#nowStart').onclick=()=>{const d=new Date();if(!confirmStart())return;const v=hm(d.getHours()*60+d.getMinutes());$('#start').value=v;store.set('start',v);renderAll()};
+}
+let confirmT=0;
+function confirmStart(){const n=Date.now();if(n-confirmT<3000)return true;confirmT=n;const b=$('#nowStart');if(b){b.textContent=T('Toca outra vez para empezar agora','Toca otra vez para empezar ahora');b.classList.add('pri')}return false}
+
+/* ================= PRESENTACIÓN ================= */
+function slides(){
+  const out=[{k:'cover'}];
+  BL.forEach((b,i)=>{out.push({k:'intro',i});out.push({k:'steps',i});if(b.id==='esc')out.push({k:'colors',i});if(b.id==='loc')out.push({k:'read',i});if(b.id==='tec')out.push({k:'mesa',i})});
+  out.push({k:'end'});return out;
+}
+let sl=store.get('slide',0);
+function blockHead(b,i){return `<div class="s-hd" style="--c:${b.c}"><span class="s-ic">${b.ic}</span><div><div class="s-tm">${hm(blockStart(i))} – ${hm(blockStart(i)+durs[i])} · ${durs[i]}′</div><div class="s-t">${TT(b.t)}</div></div></div>`}
+function boxes(b){return `<div class="s-boxes">
+  <div class="s-box"><h5>🎯 ${T('Obxectivos','Objetivos')}</h5><ul>${b.ob.map(x=>`<li>${TT(x)}</li>`).join('')}</ul></div>
+  <div class="s-box"><h5>🛠️ ${T('Que traballamos','Qué trabajamos')}</h5><ul>${b.tr.map(x=>`<li>${TT(x)}</li>`).join('')}</ul></div>
+  <div class="s-box"><h5>📈 ${T('Que melloramos','Qué mejoramos')}</h5><ul>${b.me.map(x=>`<li>${TT(x)}</li>`).join('')}</ul></div>
+  <div class="s-box s-co"><h5>💡 ${T('Tomamos conciencia','Tomamos conciencia')}</h5><p>${TT(b.co)}</p></div></div>`}
+function renderSlide(){
+  const L2=slides(); sl=Math.max(0,Math.min(L2.length-1,sl)); store.set('slide',sl);
+  const s=L2[sl], S=sess(); let h='';
+  if(s.k==='cover'){
+    h=`<div class="s-cover"><div class="kick">${T('Obradoiro de podcast · Sesión 1','Taller de podcast · Sesión 1')}</div>
+     <h2 class="s-big">🎙️ ${T('Facemos radio… sen antena','Hacemos radio… sin antena')}</h2>
+     <p class="s-sub">📍 ${T('Biblioteca','Biblioteca')} · 🕕 ${hm(startMin())} – ${hm(startMin()+total())}</p>
+     <div class="s-agenda">${BL.map((b,i)=>`<button data-go="${i}" style="--c:${b.c}"><span>${b.ic}</span><b>${TT(b.t)}</b><small>${hm(blockStart(i))} · ${durs[i]}′</small></button>`).join('')}</div>
+     <div class="s-objs">${OBJ.map(o=>`<div><span>${o[0]}</span>${TT(o[1])}</div>`).join('')}</div></div>`;
+  } else if(s.k==='intro'){const b=BL[s.i];h=blockHead(b,s.i)+`<p class="s-goal">${TT(b.goal)}</p>`+boxes(b);}
+  else if(s.k==='steps'){const b=BL[s.i],st=stepTimes(s.i),n=nowMin();
+    h=blockHead(b,s.i)+`<ol class="s-steps">${b.steps.map((x,j)=>{const on=n>=st[j][0]&&n<st[j][1],past=n>=st[j][1];const p=on?(n-st[j][0])/(st[j][1]-st[j][0])*100:0;
+      return `<li class="${on?'on':''}${past?' past':''}" style="--c:${b.c}"><span class="s-n">${j+1}</span><div><div class="s-tm">${hm(st[j][0])} · ${Math.round(x[1]*durs[s.i]/b.d)}′${on?` · ${T('quedan','quedan')} ${fm(st[j][1]-n)}`:''}</div>${TT(x[0])}${on?`<div class="s-pb"><i style="width:${p}%"></i></div>`:''}</div></li>`}).join('')}</ol>`+(b.id==='esc'?`<p class="row"><a class="btn" href="#xogo" style="text-decoration:none">🃏 ${T('Xogo, retos e comprobador','Juego, retos y comprobador')}</a><a class="btn" href="#modelos" style="text-decoration:none">📚 ${T('Modelos','Modelos')}</a></p>`:'');}
+  else if(s.k==='colors'){const b=BL[s.i];h=blockHead(b,s.i)+`<h3>${T('Código de cores','Código de colores')}</h3><div class="leg s-leg">${CK.map(k=>`<div><i style="background:${COL[k].h}"></i><span><b>${TT(COL[k].n)}</b><small>${TT(COL[k].k)}</small></span></div>`).join('')}</div>
+     <div class="s-boxes" style="margin-top:14px"><div class="s-box"><h5>✅ ${T('Regras','Reglas')}</h5><ul><li>${T('Empeza e remata en AZUL','Empieza y termina en AZUL')}</li><li>${T('Total: 20:00','Total: 20:00')}</li><li>${T('Mínimo 4 cores','Mínimo 4 colores')}</li><li>${T('Ningún bloque de máis de 7 min','Ningún bloque de más de 7 min')}</li></ul></div>
+     <div class="s-box"><h5>🃏 ${T('Carta reto','Carta reto')}</h5><div class="reto" id="sReto" style="min-height:70px;font-size:clamp(18px,2.2vw,30px)">${reto<0?'?':TT(RETOS[reto])}</div><p class="row" style="justify-content:center"><button class="btn pri" id="sRetoBtn">🎲 ${T('Sacar reto','Sacar reto')}</button></p></div></div>`;}
+  else if(s.k==='read'){const b=BL[s.i];h=blockHead(b,s.i)+`<h3>${T('Ler… sen que pareza lido','Leer… sin que parezca leído')}</h3><div class="s-tips">${READ_TIPS.map(r=>`<div><span>${r[0]}</span>${T(r[1],r[2])}</div>`).join('')}</div>
+     <h3>${T('Marcas no texto','Marcas en el texto')}</h3><div class="s-marks">${MARKS.map(m=>`<div><b>${m[0]}</b>${T(m[1],m[2])}</div>`).join('')}</div>`;}
+  else if(s.k==='mesa'){const b=BL[s.i];h=blockHead(b,s.i)+`<h3>${T('A mesa en 5 pasos','La mesa en 5 pasos')}</h3><ol class="s-steps s-five">
+     <li><span class="s-n">1</span><div>🎤 ${T('Micro na entrada e fader abaixo','Micro en la entrada y fader abajo')}</div></li>
+     <li><span class="s-n">2</span><div>🎚️ ${T('Ganancia: picos entre −6 e −3','Ganancia: picos entre −6 y −3')}</div></li>
+     <li><span class="s-n">3</span><div>📏 ${T('Fader na liña grosa (unidade)','Fader en la línea gruesa (unidad)')}</div></li>
+     <li><span class="s-n">4</span><div>🎧 ${T('Cascos: empezar baixo','Cascos: empezar bajo')}</div></li>
+     <li><span class="s-n">5</span><div>⏺️ ${T('REC: toque = gravar/pausa · manter = parar','REC: toque = grabar/pausa · mantener = parar')}</div></li></ol>
+     <div class="s-rec"><span style="background:#1c8a4c">${T('Verde: lista','Verde: lista')}</span><span style="background:#e02b2b">${T('Vermello: gravando','Rojo: grabando')}</span><span style="background:#e09a10">${T('Ámbar: pausa','Ámbar: pausa')}</span><span style="background:#2b6fe0">${T('Azul: sen tarxeta','Azul: sin tarjeta')}</span></div>
+     <h3>${T('Obradoiro da mesa (titorial)','Taller de la mesa (tutorial)')}</h3><div class="row">${TECH_LINKS.map(l=>`<a class="btn" href="${TUT}#${l[0]}" style="text-decoration:none">${l[1]} ${T(l[2],l[3])}</a>`).join('')}</div>`;}
+  else {h=`<div class="s-cover"><h2 class="s-big">🎧 ${T('Grazas!','¡Gracias!')}</h2><p class="s-sub">${T('Próxima sesión: gravamos o programa seguindo a escaleta.','Próxima sesión: grabamos el programa siguiendo la escaleta.')}</p><p class="s-sub">📸 ${T('Facede foto da vosa fila de tarxetas','Haced foto de vuestra fila de tarjetas')}</p></div>`}
+  $('#slide').innerHTML=h;
+  $('#sNum').textContent=(sl+1)+' / '+L2.length;
+  $$('#slide [data-go]').forEach(x=>x.onclick=()=>{goBlock(+x.dataset.go,'intro')});
+  const rb=$('#sRetoBtn');if(rb)rb.onclick=()=>{$('#retoBtn').click();renderSlide()};
+  // en que bloque está a diapositiva, para o botón "Agora"
+  $('#sNow').style.visibility=S.ph==='during'?'visible':'hidden';
+}
+function goBlock(i,kind){const L2=slides();const k=L2.findIndex(s=>s.i===i&&s.k===kind);if(k>=0){sl=k;renderSlide()}}
+$('#sPrev').onclick=()=>{sl--;renderSlide()};
+$('#sNext').onclick=()=>{sl++;renderSlide()};
+$('#sNow').onclick=()=>{const S=sess();if(S.ph==='during')goBlock(S.i,'steps')};
+$('#sFull').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('keydown',e=>{
+  if(curTab()!=='pres'||$('#live').classList.contains('on')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();sl++;renderSlide()}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();sl--;renderSlide()}
+});
+
 /* ================= PESTANAS E IDIOMA ================= */
-const TABS=[['plan',['📋 Plan','📋 Plan']],['xogo',['🃏 Xogo','🃏 Juego']],['modelos',['📚 Modelos','📚 Modelos']],['tarxetas',['🎴 Tarxetas','🎴 Tarjetas']]];
-function curTab(){const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'plan'}
+const TABS=[['pres',['🖥️ Presentación','🖥️ Presentación']],['plan',['📋 Plan','📋 Plan']],['xogo',['🃏 Xogo','🃏 Juego']],['modelos',['📚 Modelos','📚 Modelos']],['tarxetas',['🎴 Tarxetas','🎴 Tarjetas']]];
+function curTab(){const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'pres'}
 function renderTabs(){
   $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${curTab()===t[0]?'on':''}">${TT(t[1])}</button>`).join('');
   $$('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+curTab()));
+  document.body.dataset.tab=curTab();
 }
 window.addEventListener('hashchange',()=>{renderTabs();window.scrollTo(0,0)});
 function setLang(l){
@@ -769,8 +964,9 @@ function setLang(l){
 }
 $('#langCur').onclick=e=>{e.stopPropagation();$('#lang').classList.toggle('open')};
 document.addEventListener('click',()=>$('#lang').classList.remove('open'));
-function renderAll(){renderTabs();renderHead();renderBlocks();renderNow();renderObjs();renderMat();renderXogo();renderModels();renderCards()}
+function renderAll(){renderTbar();renderSlide();renderTabs();renderHead();renderBlocks();renderNow();renderObjs();renderMat();renderXogo();renderModels();renderCards()}
 setInterval(()=>{renderNow();if($('#live').classList.contains('on')&&!L.run)liveR()},20000);
+setInterval(()=>{renderTbar();if(curTab()==='pres'){const st=slides()[sl];if(st&&st.k==='steps')renderSlide()}},1000);
 setLang(lang);
 </script>
 </body>

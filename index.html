@@ -1327,5 +1327,29 @@ rerenders.push(()=>{if($('#live').classList.contains('on'))liveRender()});
 
 setLang(lang);
 </script>
+<div id="sesBar" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:60;background:#1b1d20;border:1px solid #33373d;border-radius:99px;padding:6px 8px 6px 14px;align-items:center;gap:10px;font:600 14px Inter,system-ui,sans-serif;color:#ececea;box-shadow:0 6px 20px #0008;white-space:nowrap"></div>
+<script>
+/* Barra mini da sesión: le o horario gardado por sesion.html */
+(function(){
+  const B=[['👋','Intro','Intro','#a46bff'],['🃏','Escaleta','Escaleta','#3d8bff'],['🗣️','Locución','Locución','#33d17a'],['🎛️','Técnica','Técnica','#ff9a3a'],['🎧','Peche','Cierre','#ff6bc8']];
+  const get=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  function upd(){
+    const el=document.getElementById('sesBar'); if(!el) return;
+    const st=String(get('ses1_start','18:00')).split(':').map(Number), durs=get('ses1_durs2',[10,20,25,25,10]);
+    const es=document.body.classList.contains('es');
+    const d=new Date(), n=d.getHours()*60+d.getMinutes()+d.getSeconds()/60, s=st[0]*60+(st[1]||0), tot=durs.reduce((a,b)=>a+b,0);
+    if(n<s-30||n>s+tot+10){el.style.display='none';return}
+    let html;
+    if(n<s) html=(es?'⏳ Empieza en ':'⏳ Comeza en ')+Math.ceil(s-n)+' min';
+    else if(n>=s+tot) html=es?'✅ Sesión terminada':'✅ Sesión rematada';
+    else{let a=s,i=0;while(i<durs.length&&n>=a+durs[i]){a+=durs[i];i++}
+      const left=a+durs[i]-n, t=Math.round(left*60);
+      html=`<span style="background:${B[i][3]};color:#111;border-radius:99px;padding:1px 9px">${B[i][0]} ${es?B[i][2]:B[i][1]}</span> <b style="font-family:'JetBrains Mono',monospace">${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</b>`}
+    el.innerHTML=html+` <a href="sesion.html" style="background:#ff3b3b;color:#fff;text-decoration:none;border-radius:99px;padding:5px 12px;font-weight:700">📋 ${es?'Sesión':'Sesión'}</a>`;
+    el.style.display='flex';
+  }
+  upd(); setInterval(upd,1000);
+})();
+</script>
 </body>
 </html>

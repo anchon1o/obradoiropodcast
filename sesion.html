@@ -216,6 +216,38 @@ body[data-tab=pres] header h1,body[data-tab=pres] header .meta{display:none}
 body[data-tab=pres] header{min-height:40px}
 @media(min-width:1300px){body[data-tab=pres] .s-boxes{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:520px){#tbar .tb-s,#tbar .tb-r>span:first-child{display:none}}
+.s-def{font-size:clamp(20px,2.6vw,40px);line-height:1.25;margin:10px 0 18px}
+.s-def b{color:var(--amber)}
+.s-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.s-3{grid-template-columns:1fr}}
+.s-3>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:clamp(15px,1.6vw,24px);line-height:1.3}
+.s-3>div>span{display:block;font-size:clamp(30px,3.4vw,54px);margin-bottom:6px}
+.s-3 small{display:block;color:var(--mut);margin-top:8px;font-size:.8em}
+.s-eq{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,28px);flex-wrap:wrap}
+.s-eq>span{font-size:clamp(30px,4vw,64px);font-weight:800;color:var(--mut)}
+.s-eq div{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 20px;text-align:center}
+.s-eq div.r{border-color:var(--accent);background:#2a1717}
+.s-eq b{display:block;font-size:clamp(26px,3.6vw,56px);font-family:var(--mono)}
+.s-eq small{color:var(--mut);font-size:clamp(12px,1.2vw,18px)}
+.s-flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 18px}
+.s-flow>i{align-self:center;font-style:normal;font-size:clamp(24px,3vw,44px);color:var(--accent)}
+.s-flow>div{flex:1 1 140px;max-width:260px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;position:relative}
+.s-flow>div.hoy{border:3px solid var(--green)}
+.s-flow span{display:block;font-size:clamp(30px,3.6vw,56px)}
+.s-flow b{display:block;font-size:clamp(16px,1.8vw,26px)}
+.s-flow small{color:var(--mut);font-size:clamp(13px,1.3vw,19px)}
+.s-flow em{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:#062b14;font:800 11px var(--mono);padding:2px 8px;border-radius:99px;font-style:normal}
+.s-tab{width:100%;border-collapse:collapse;margin:16px 0;font-size:clamp(14px,1.6vw,24px)}
+.s-tab th,.s-tab td{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+.s-tab td:first-child{color:var(--mut)}
+.s-voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.s-voc button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--txt);text-align:left;font:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.s-voc span{grid-row:span 2;font-size:clamp(26px,2.6vw,40px)}
+.s-voc b{font-size:clamp(16px,1.6vw,24px)}
+.s-voc small{color:#cfd3d8;font-size:clamp(13px,1.2vw,18px);line-height:1.25}
+.s-voc button.hid{border-style:dashed;border-color:var(--accent)}
+.s-voc button.hid small{color:var(--accent);font-weight:800;font-size:clamp(18px,1.8vw,26px)}
+#slide h3{font-size:clamp(18px,2vw,32px);margin:20px 0 10px}
 .snav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(18,19,21,.96);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;align-items:center;padding:8px}
 .snav .btn{padding:10px 18px}
 #sNum{font:700 15px var(--mono);color:var(--mut);min-width:64px;text-align:center}
@@ -522,7 +554,7 @@ const BL=[
   say:['«Benvidas e benvidos ao estudio. Hoxe imos facer radio… sen antena. Un podcast é un programa de audio que se escoita cando queres. E o máis importante: faise en equipo. Hoxe imos planificar un programa, darlle voz a uns textos e gravalos coa mesa.»','«Bienvenidas y bienvenidos al estudio. Hoy vamos a hacer radio… sin antena. Un podcast es un programa de audio que se escucha cuando quieres. Y lo más importante: se hace en equipo. Hoy vamos a planificar un programa, dar voz a unos textos y grabarlos con la mesa.»'],
   steps:[
    [['Ronda de presentación: nome + unha voz que che guste (radio, podcast, youtuber, cantante…). Sen micro, en círculo.','Ronda de presentación: nombre + una voz que te guste (radio, podcast, youtuber, cantante…). Sin micro, en círculo.'],3],
-   [['Que é un podcast: radio vs podcast, partes dun episodio (sintonía, presentación, contido, peche).','Qué es un podcast: radio vs podcast, partes de un episodio (sintonía, presentación, contenido, cierre).'],2],
+   [['Que é un podcast, de onde vén a palabra, como se fai, podcast vs episodio vs radio e vocabulario do estudio (pantallas seguintes).','Qué es un podcast, de dónde viene la palabra, cómo se hace, podcast vs episodio vs radio y vocabulario del estudio (pantallas siguientes).'],2],
    [['Percorrido da sesión: escaleta → locución → técnica → escoita. Obxectivos de cada parte.','Recorrido de la sesión: escaleta → locución → técnica → escucha. Objetivos de cada parte.'],3],
    [['Normas do estudio (5). Acordámolas xuntos.','Normas del estudio (5). Las acordamos juntos.'],1],
    [['Facer grupos de 3-4. Cada grupo colle un monte de tarxetas, un rotulador e o seu texto.','Hacer grupos de 3-4. Cada grupo coge un montón de tarjetas, un rotulador y su texto.'],1]
@@ -887,10 +919,58 @@ function renderTbar(){
 let confirmT=0;
 function confirmStart(){const n=Date.now();if(n-confirmT<3000)return true;confirmT=n;const b=$('#nowStart');if(b){b.textContent=T('Toca outra vez para empezar agora','Toca otra vez para empezar ahora');b.classList.add('pri')}return false}
 
+/* ===== pantallas extra da introdución (8-15 anos) ===== */
+const VOCAB=[
+ ['🎧','Podcast','Podcast','Programa de audio que escoitas cando queres. Vai por episodios.','Programa de audio que escuchas cuando quieres. Va por episodios.'],
+ ['🔢','Episodio','Episodio','Cada capítulo dun podcast, como os capítulos dunha serie.','Cada capítulo de un podcast, como los capítulos de una serie.'],
+ ['🎵','Sintonía','Sintonía','A música do programa. Soa sempre ao comezo e ao final: así o recoñeces.','La música del programa. Suena siempre al principio y al final: así lo reconoces.'],
+ ['📣','Ráfaga','Ráfaga','Un son moi curtiño que avisa de que cambiamos de sección.','Un sonido muy cortito que avisa de que cambiamos de sección.'],
+ ['🗺️','Escaleta','Escaleta','O mapa do programa: que pasa, en que orde, canto dura e quen fala.','El mapa del programa: qué pasa, en qué orden, cuánto dura y quién habla.'],
+ ['📝','Guion','Guion','O texto co que se vai dicir.','El texto con lo que se va a decir.'],
+ ['🗣️','Locución','Locución','Falar ao micro. Quen o fai é o locutor ou a locutora.','Hablar al micro. Quien lo hace es el locutor o la locutora.'],
+ ['🎤','Micrófono','Micrófono','Recolle a túa voz. Fálase de fronte e a catro dedos.','Recoge tu voz. Se habla de frente y a cuatro dedos.'],
+ ['🎧','Cascos','Cascos','Para escoitarnos mentres gravamos.','Para escucharnos mientras grabamos.'],
+ ['🎛️','Mesa de son','Mesa de sonido','O aparato onde se conectan micros e cascos, e onde se grava.','El aparato donde se conectan micros y cascos, y donde se graba.'],
+ ['⏺️','Gravar (REC)','Grabar (REC)','Gardar o son. Cando o botón está vermello, silencio!','Guardar el sonido. Cuando el botón está rojo, ¡silencio!'],
+ ['🙋','Presentador/a','Presentador/a','A persoa que conduce o programa e dá paso ao resto.','La persona que conduce el programa y da paso al resto.'],
+ ['🎚️','Técnico/a de son','Técnico/a de sonido','A persoa que leva a mesa: niveis, música e gravación.','La persona que lleva la mesa: niveles, música y grabación.'],
+ ['📢','Cuña','Cuña','Un anuncio ou aviso curtiño.','Un anuncio o aviso cortito.'],
+ ['💬','Entrevista','Entrevista','Preguntarlle cousas a unha persoa convidada.','Preguntarle cosas a una persona invitada.'],
+ ['🤫','Silencio de estudio','Silencio de estudio','Mentres se grava non se fala nin se fan ruídos.','Mientras se graba no se habla ni se hacen ruidos.']
+];
+let vocabHide=false, vocabOpen={};
+function introSlide(k){
+  if(k==='pq') return `<div class="s-hd" style="--c:#a46bff"><span class="s-ic">🎧</span><div><div class="s-tm">${T('Introdución','Introducción')}</div><div class="s-t">${T('Que é un podcast?','¿Qué es un podcast?')}</div></div></div>
+   <p class="s-def">${T('Un <b>programa de audio</b> que podes escoitar <b>cando queiras</b> e <b>onde queiras</b>.','Un <b>programa de audio</b> que puedes escuchar <b>cuando quieras</b> y <b>donde quieras</b>.')}</p>
+   <div class="s-3">
+    <div><span>📱</span>${T('Escóitase no móbil, no ordenador, no coche… <b>cando ti queres</b>.','Se escucha en el móvil, en el ordenador, en el coche… <b>cuando tú quieres</b>.')}</div>
+    <div><span>📚</span>${T('Vai por <b>episodios</b>, como os capítulos dunha serie.','Va por <b>episodios</b>, como los capítulos de una serie.')}</div>
+    <div><span>🙋</span>${T('<b>Calquera</b> pode facer un: abonda unha idea, unha voz e un micro.','<b>Cualquiera</b> puede hacer uno: basta una idea, una voz y un micro.')}</div></div>
+   <h3>${T('De onde vén a palabra?','¿De dónde viene la palabra?')}</h3>
+   <div class="s-eq"><div><b>iPod</b><small>${T('un reprodutor de música de Apple','un reproductor de música de Apple')}</small></div><span>+</span><div><b>broadcast</b><small>${T('«emisión» en inglés','«emisión» en inglés')}</small></div><span>=</span><div class="r"><b>podcast</b><small>${T('arredor do ano 2004','hacia el año 2004')}</small></div></div>`;
+  if(k==='como'){const st=[['💡',['Idea','Idea'],['De que imos falar? Para quen?','¿De qué vamos a hablar? ¿Para quién?'],0],['🗺️',['Escaleta','Escaleta'],['O mapa: que pasa e cando.','El mapa: qué pasa y cuándo.'],1],['🗣️',['Ensaiar','Ensayar'],['Preparar o texto e a voz.','Preparar el texto y la voz.'],1],['🎙️',['Gravar','Grabar'],['Micros, cascos e mesa.','Micros, cascos y mesa.'],1],['📢',['Compartir','Compartir'],['Editar, publicar e escoitar.','Editar, publicar y escuchar.'],0]];
+    return `<div class="s-hd" style="--c:#a46bff"><span class="s-ic">🛠️</span><div><div class="s-tm">${T('Introdución','Introducción')}</div><div class="s-t">${T('Como se fai un podcast?','¿Cómo se hace un podcast?')}</div></div></div>
+    <div class="s-flow">${st.map((x,i)=>`<div class="${x[3]?'hoy':''}"><span>${x[0]}</span><b>${i+1}. ${TT(x[1])}</b><small>${TT(x[2])}</small>${x[3]?`<em>${T('HOXE','HOY')}</em>`:''}</div>`).join('<i>›</i>')}</div>
+    <p class="s-def" style="font-size:clamp(17px,2vw,30px)">${T('Hoxe facemos a <b>escaleta</b>, <b>ensaiamos</b> as voces e <b>gravamos</b>. E todo en <b>equipo</b>: cada persoa ten o seu papel.','Hoy hacemos la <b>escaleta</b>, <b>ensayamos</b> las voces y <b>grabamos</b>. Y todo en <b>equipo</b>: cada persona tiene su papel.')}</p>`}
+  if(k==='diff') return `<div class="s-hd" style="--c:#a46bff"><span class="s-ic">🤔</span><div><div class="s-tm">${T('Introdución','Introducción')}</div><div class="s-t">${T('Podcast, episodio ou radio?','¿Podcast, episodio o radio?')}</div></div></div>
+   <div class="s-3">
+    <div><span>🎧</span><b>${T('Podcast','Podcast')}</b><br>${T('A <b>serie enteira</b>, co seu nome.','La <b>serie entera</b>, con su nombre.')}<small>${T('Ex.: «O podcast da biblioteca»','Ej.: «El podcast de la biblioteca»')}</small></div>
+    <div><span>🔢</span><b>${T('Episodio','Episodio')}</b><br>${T('<b>Cada capítulo</b> do podcast.','<b>Cada capítulo</b> del podcast.')}<small>${T('Ex.: «Episodio 1: Os nervios antes dun concerto»','Ej.: «Episodio 1: Los nervios antes de un concierto»')}</small></div>
+    <div><span>📻</span><b>${T('Programa de radio','Programa de radio')}</b><br>${T('Emítese <b>en directo</b>, a unha hora fixa.','Se emite <b>en directo</b>, a una hora fija.')}<small>${T('Se non o escoitas nese momento… pérdelo (aínda que moitas radios logo o suben como podcast).','Si no lo escuchas en ese momento… te lo pierdes (aunque muchas radios luego lo suben como podcast).')}</small></div></div>
+   <table class="s-tab"><tr><th></th><th>📻 ${T('Radio','Radio')}</th><th>🎧 ${T('Podcast','Podcast')}</th></tr>
+    <tr><td>${T('Cando o escoito?','¿Cuándo lo escucho?')}</td><td>${T('Á hora en que se emite','A la hora en que se emite')}</td><td>${T('Cando eu queira','Cuando yo quiera')}</td></tr>
+    <tr><td>${T('É en directo?','¿Es en directo?')}</td><td>${T('Moitas veces, si','Muchas veces, sí')}</td><td>${T('Non: está gravado','No: está grabado')}</td></tr>
+    <tr><td>${T('Quen o fai?','¿Quién lo hace?')}</td><td>${T('Unha emisora','Una emisora')}</td><td>${T('Calquera persoa ou grupo','Cualquier persona o grupo')}</td></tr></table>
+   <p class="s-def" style="font-size:clamp(16px,1.8vw,26px)">💡 ${T('Truco: <b>podcast = libro</b>, <b>episodio = capítulo</b>.','Truco: <b>podcast = libro</b>, <b>episodio = capítulo</b>.')}</p>`;
+  if(k==='vocab') return `<div class="s-hd" style="--c:#a46bff"><span class="s-ic">📖</span><div><div class="s-tm">${T('Introdución','Introducción')}</div><div class="s-t">${T('Vocabulario do estudio','Vocabulario del estudio')}</div></div></div>
+   <p class="row"><button class="btn ${vocabHide?'pri':''}" id="vocabTog">${vocabHide?'🙈':'🙉'} ${T('Modo adiviña','Modo adivina')}: ${vocabHide?T('activado','activado'):T('desactivado','desactivado')}</button><span style="color:var(--mut)">${vocabHide?T('Toca unha palabra para ver o seu significado.','Toca una palabra para ver su significado.'):T('Activa o modo adiviña para preguntar antes de amosar.','Activa el modo adivina para preguntar antes de mostrar.')}</span></p>
+   <div class="s-voc">${VOCAB.map((v,i)=>{const show=!vocabHide||vocabOpen[i];return `<button data-v="${i}" class="${show?'':'hid'}"><span>${v[0]}</span><b>${T(v[1],v[2])}</b><small>${show?T(v[3],v[4]):'?'}</small></button>`}).join('')}</div>`;
+}
+
 /* ================= PRESENTACIÓN ================= */
 function slides(){
   const out=[{k:'cover'}];
-  BL.forEach((b,i)=>{out.push({k:'intro',i});out.push({k:'steps',i});if(b.id==='esc')out.push({k:'colors',i});if(b.id==='loc')out.push({k:'read',i});if(b.id==='tec')out.push({k:'mesa',i})});
+  BL.forEach((b,i)=>{out.push({k:'intro',i});out.push({k:'steps',i});if(b.id==='intro'){['pq','como','diff','vocab'].forEach(x=>out.push({k:'x_'+x,i}))}if(b.id==='esc')out.push({k:'colors',i});if(b.id==='loc')out.push({k:'read',i});if(b.id==='tec')out.push({k:'mesa',i})});
   out.push({k:'end'});return out;
 }
 let sl=store.get('slide',0);
@@ -926,10 +1006,13 @@ function renderSlide(){
      <li><span class="s-n">5</span><div>⏺️ ${T('REC: toque = gravar/pausa · manter = parar','REC: toque = grabar/pausa · mantener = parar')}</div></li></ol>
      <div class="s-rec"><span style="background:#1c8a4c">${T('Verde: lista','Verde: lista')}</span><span style="background:#e02b2b">${T('Vermello: gravando','Rojo: grabando')}</span><span style="background:#e09a10">${T('Ámbar: pausa','Ámbar: pausa')}</span><span style="background:#2b6fe0">${T('Azul: sen tarxeta','Azul: sin tarjeta')}</span></div>
      <h3>${T('Obradoiro da mesa (titorial)','Taller de la mesa (tutorial)')}</h3><div class="row">${TECH_LINKS.map(l=>`<a class="btn" href="${TUT}#${l[0]}" style="text-decoration:none">${l[1]} ${T(l[2],l[3])}</a>`).join('')}</div>`;}
+  else if(s.k.startsWith('x_')){h=introSlide(s.k.slice(2))}
   else {h=`<div class="s-cover"><h2 class="s-big">🎧 ${T('Grazas!','¡Gracias!')}</h2><p class="s-sub">${T('Próxima sesión: gravamos o programa seguindo a escaleta.','Próxima sesión: grabamos el programa siguiendo la escaleta.')}</p><p class="s-sub">📸 ${T('Facede foto da vosa fila de tarxetas','Haced foto de vuestra fila de tarjetas')}</p></div>`}
   $('#slide').innerHTML=h;
   $('#sNum').textContent=(sl+1)+' / '+L2.length;
   $$('#slide [data-go]').forEach(x=>x.onclick=()=>{goBlock(+x.dataset.go,'intro')});
+  const vt=$('#vocabTog');if(vt)vt.onclick=()=>{vocabHide=!vocabHide;vocabOpen={};renderSlide()};
+  $$('.s-voc button').forEach(x=>x.onclick=()=>{if(vocabHide){vocabOpen[x.dataset.v]=!vocabOpen[x.dataset.v];renderSlide()}});
   const rb=$('#sRetoBtn');if(rb)rb.onclick=()=>{$('#retoBtn').click();renderSlide()};
   // en que bloque está a diapositiva, para o botón "Agora"
   $('#sNow').style.visibility=S.ph==='during'?'visible':'hidden';

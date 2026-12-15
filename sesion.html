@@ -97,6 +97,9 @@ h3{font-size:16px;margin:18px 0 6px}
 .gtabs{display:flex;gap:6px;margin-bottom:8px}
 .gtabs button{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;padding:8px;font:800 15px Inter;cursor:pointer}
 .gtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.gtabs{align-items:center}.gtabs .gl-lab{font:700 13px var(--mono);color:var(--mut);margin-right:2px}
+.gtabs button{padding:8px 0;min-width:0}
+.gtabs button.has:not(.on){border-color:var(--green)}
 .palette{display:flex;flex-wrap:wrap;gap:6px}
 .palette button{border:0;border-radius:8px;padding:7px 10px;font:700 12px Inter;cursor:pointer;color:#111}
 .crow{display:grid;grid-template-columns:10px 1fr 74px auto;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:6px 0}
@@ -787,7 +790,10 @@ function renderReto(){$('#reto').textContent=reto<0?T('🃏 ?','🃏 ?'):TT(RETO
 $('#retoBtn').onclick=()=>{let r;do{r=Math.floor(Math.random()*RETOS.length)}while(r===reto&&RETOS.length>1);reto=r;store.set('reto',r);renderReto();beep(700,.12)};
 
 /* comprobador */
-let comp=store.get('comp',null)||{g:0,groups:[0,1,2,3].map(i=>({name:'',rows:[]}))};
+const GL='ABCDEFG', NG=GL.length;
+let comp=store.get('comp',null)||{g:0,groups:[]};
+while(comp.groups.length<NG) comp.groups.push({name:'',rows:[]});
+if(comp.g>=NG) comp.g=0;
 const saveC=()=>store.set('comp',comp);
 const G=()=>comp.groups[comp.g];
 const parseD=v=>{v=String(v).trim();if(v.includes(':')){const[a,b]=v.split(':');return (+a||0)*60+(+b||0)}return Math.round(+v||0)};
@@ -812,7 +818,7 @@ function compTL(rows,el,ticksEl){
   if(ticksEl){const pts=[];for(let x=0;x<S;x+=300)pts.push(x);ticks(ticksEl,S,pts,x=>Math.round(x/60)+"'")}
 }
 function renderComp(){
-  $('#gtabs').innerHTML=comp.groups.map((g,i)=>`<button class="${i===comp.g?'on':''}" data-g="${i}">${T('Grupo','Grupo')} ${'ABCD'[i]}</button>`).join('');
+  $('#gtabs').innerHTML=`<span class="gl-lab">${T('Grupo','Grupo')}</span>`+comp.groups.map((g,i)=>`<button class="${i===comp.g?'on':''}${g.rows.length?' has':''}" data-g="${i}" title="${esc(g.name)}">${GL[i]}</button>`).join('');
   $$('#gtabs button').forEach(b=>b.onclick=()=>{comp.g=+b.dataset.g;saveC();renderComp()});
   $('#gname').value=G().name; $('#gname').placeholder=T('Nome do programa','Nombre del programa');
   $('#gname').oninput=()=>{G().name=$('#gname').value;saveC()};
@@ -844,7 +850,7 @@ function renderModels(){
    <div class="chips" style="margin-top:8px">${[...new Set(m.r.map(r=>r[0]))].map(k=>`<span class="chip" style="border-color:${COL[k].h}">● ${TT(COL[k].n)}</span>`).join('')}</div>
    <div style="margin:12px -14px 0">${m.r.map(r=>{const s=a;a+=r[1];return `<div class="mrow" style="border-left-color:${COL[r[0]].h}"><div class="tm"><b>${mm(s)}</b>${ms(r[1])}</div><div><div class="s">${esc(r[2])} <span style="font:600 11px var(--mono);color:${COL[r[0]].h}">${TT(COL[r[0]].n).toUpperCase()}</span></div><div class="w">🎙️ ${esc(r[3])}</div><div class="c">${esc(r[4])}</div><div class="so">🎵 ${esc(r[5])}</div></div></div>`}).join('')}</div>
    <div class="note" style="margin-top:12px">💡 ${esc(m.c)}</div>
-   <div class="row">${[0,1,2,3].map(g=>`<button class="btn sm" data-load="${g}">⤵ ${T('Cargar no comprobador','Cargar en el comprobador')} · ${'ABCD'[g]}</button>`).join('')}</div></div>`;
+   <div class="row"><span style="font-size:14px;color:var(--mut)">⤵ ${T('Cargar no comprobador do grupo:','Cargar en el comprobador del grupo:')}</span>${GL.split('').map((l,g)=>`<button class="btn sm" data-load="${g}" style="min-width:40px">${l}</button>`).join('')}</div></div>`;
   compTL(rows,'#mtl','#mtls');
   $$('#mtl .sg').forEach((g,i)=>{g.innerHTML=m.r[i][1]>=120?`<span>${esc(m.r[i][2])}</span>`:''});
   $$('[data-load]').forEach(b=>b.onclick=()=>{const g=+b.dataset.load;comp.g=g;comp.groups[g]={name:m.t,rows:m.r.map(r=>({c:r[0],d:r[1],n:r[2]}))};saveC();renderComp();location.hash='xogo'});
